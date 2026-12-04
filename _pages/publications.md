@@ -7,16 +7,28 @@ nav: true
 nav_order: 2
 ---
 
-.publications ol.bibliography > li.clickable-paper {
-  cursor: pointer;
+<style>
+
+/* Show the hand cursor throughout cards that have a DOI link. */
+#publication-page .publications ol.bibliography > li.clickable-paper,
+#publication-page .publications ol.bibliography > li.clickable-paper * {
+  cursor: pointer !important;
+}
+
+/* Keep selectable expanded abstracts and BibTeX text usable. */
+#publication-page .publications ol.bibliography > li.clickable-paper :is(.abstract, .bibtex, .award, pre, code, input, textarea),
+#publication-page .publications ol.bibliography > li.clickable-paper :is(.abstract, .bibtex, .award, pre, code) * {
+  cursor: text !important;
+}
+#publication-page .publications ol.bibliography > li.clickable-paper :is(a, button, [role="button"]),
+#publication-page .publications ol.bibliography > li.clickable-paper :is(a, button, [role="button"]) * {
+  cursor: pointer !important;
 }
 
 .publications ol.bibliography > li:hover .title {
   color: var(--global-theme-color);
   transition: color 0.25s ease;
 }
-
-<style>
 
 /* Publication cards */
 .publications ol.bibliography > li {
@@ -56,9 +68,78 @@ nav_order: 2
   line-height: 1.5;
 }
 
-/* Preview image */
-.publications .preview {
+/* Larger publication previews and balanced card columns */
+#publication-page .publications ol.bibliography > li > .row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 22px;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* The template places the venue badge and thumbnail in .abbr. */
+#publication-page .publications ol.bibliography > li > .row > .abbr {
+  flex: 0 0 clamp(135px, 26%, 210px);
+  width: clamp(135px, 26%, 210px);
+  max-width: 210px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* Give the text column all the remaining width. */
+#publication-page .publications ol.bibliography > li > .row > .abbr + div {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+}
+
+#publication-page .publications .abbr abbr {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  line-height: 1.3;
+  text-align: center;
+}
+
+#publication-page .publications .abbr picture {
+  display: block;
+  width: 100%;
+}
+
+#publication-page .publications img.preview,
+#publication-page .publications .preview img,
+#publication-page .publications .abbr img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
   border-radius: 6px;
+  margin: 8px 0 0;
+}
+
+/* On narrow screens, place the image above the publication text. */
+@media (max-width: 575.98px) {
+  #publication-page .publications ol.bibliography > li > .row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #publication-page .publications ol.bibliography > li > .row > .abbr {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 210px;
+  }
+  #publication-page .publications ol.bibliography > li > .row > .abbr + div {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 /* Mobile adaptation */
@@ -164,6 +245,7 @@ html[data-theme="dark"] #publication-page {
   color: var(--global-text-color, inherit);
   text-decoration: none;
 }
+#publication-page .publications li.clickable-paper:hover .title a,
 #publication-page .publications .title a:hover,
 #publication-page .publications .title a:focus-visible {
   color: var(--pub-accent);
@@ -288,10 +370,10 @@ function enablePublicationCards() {
   ).forEach(function(card) {
 
     const doiLink = card.querySelector(
-      'a[href*="doi.org/"]'
+      '.links a[href*="doi.org/"], .title a[href*="doi.org/"], a[href*="doi.org/"]'
     );
 
-    if (!doiLink) return;
+    if (!doiLink || card.classList.contains('clickable-paper')) return;
 
     card.classList.add('clickable-paper');
 
@@ -299,11 +381,11 @@ function enablePublicationCards() {
 
       // Preserve existing buttons and links
       if (event.target.closest(
-        'a, button, input, select, textarea, .abstract, .bibtex, .award'
+        'a, button, [role="button"], input, select, textarea, .abstract, .bibtex, .award, pre, code'
       )) return;
 
       // Allow visitors to select and copy text
-      if (window.getSelection().toString().trim()) return;
+      if (window.getSelection()?.toString().trim()) return;
 
       // Open the publication website
       window.open(
