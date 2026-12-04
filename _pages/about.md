@@ -6,21 +6,51 @@ description: Structural health monitoring and satellite-based remote sensing for
 ---
 
 <style>
+/* Shared HK palette: light blue / dark purple.
+   Keep this block identical on About, Publications and CV. */
+html:root {
+  --hk-bg: #ffffff;
+  --hk-accent: #176b91;
+  --hk-hover: #104e70;
+  --hk-soft: #eaf3f8;
+  --hk-text: #222222;
+  --hk-muted: #64748b;
+  --hk-line: #e2e8f0;
+  --hk-on-accent: #ffffff;
+  --hk-gold: #9c6915;
+}
+html[data-theme="dark"] {
+  --hk-bg: #1c1c1d;
+  --hk-accent: #d28af0;
+  --hk-hover: #e5b6ff;
+  --hk-soft: #382641;
+  --hk-text: #e8e8e8;
+  --hk-muted: #a8a8b3;
+  --hk-line: #38383d;
+  --hk-on-accent: #201426;
+  --hk-gold: #e6b95e;
+}
+/* Override al-folio's colour tokens, including navbar and link states.
+   Values remain live when the theme toggle changes data-theme. */
+html:root, html[data-theme="dark"] {
+  --global-bg-color: var(--hk-bg) !important;
+  --global-text-color: var(--hk-text) !important;
+  --global-text-color-light: var(--hk-muted) !important;
+  --global-theme-color: var(--hk-accent) !important;
+  --global-hover-color: var(--hk-hover) !important;
+  --global-hover-text-color: var(--hk-on-accent) !important;
+  --global-divider-color: var(--hk-line) !important;
+}
+
 #academic-home {
-  --home-accent: var(--global-theme-color, #b509ac);
-  --home-muted: var(--global-text-color-light, #707070);
-  --home-line: var(--global-divider-color, #e5e5e5);
-  --home-soft: #f9edf8;
-  --home-soft: color-mix(in srgb, var(--home-accent) 9%, var(--global-bg-color, #fff));
-  --home-gold: #9c6915;
+  --home-accent: var(--hk-accent);
+  --home-muted: var(--hk-muted);
+  --home-line: var(--hk-line);
+  --home-soft: var(--hk-soft);
+  --home-gold: var(--hk-gold);
   color: var(--global-text-color, inherit);
   max-width: 1080px;
   margin: 0 auto;
-}
-html[data-theme="dark"] #academic-home {
-  --home-soft: #342733;
-  --home-soft: color-mix(in srgb, var(--home-accent) 13%, var(--global-bg-color, #1c1c1d));
-  --home-gold: #e6b95e;
 }
 #academic-home .home-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:clamp(1.5rem,5vw,3.8rem);align-items:start;padding:1.6rem 0 2.2rem;}
 #academic-home h1 {font-size:clamp(2.4rem,5vw,3.6rem);font-weight:400;line-height:1.1;letter-spacing:-.045em;margin:0 0 .65rem;}
@@ -30,7 +60,7 @@ html[data-theme="dark"] #academic-home {
 #academic-home .home-intro p {line-height:1.7;margin-bottom:.8rem;}
 #academic-home .home-actions {display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem;}
 #academic-home .home-actions a {font-size:.88rem;font-weight:600;border:1px solid var(--home-accent);border-radius:5px;padding:.45rem .8rem;color:var(--home-accent);text-decoration:none;}
-#academic-home .home-actions a:first-child {background:var(--home-accent);color:var(--global-hover-text-color, #fff);}
+#academic-home .home-actions a:first-child {background:var(--home-accent);color:var(--hk-on-accent);}
 #academic-home .home-actions a:hover {opacity:.78;}
 #academic-home .home-profile {text-align:center;min-width:0;}
 #academic-home .home-profile img {display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,.10);}
@@ -128,6 +158,47 @@ html[data-theme="dark"] #academic-home {
     width: 100%;
     max-width: 100%;
   }
+}
+
+/* Venue badges and publication controls follow the current mode. */
+#academic-home .publications .abbr abbr {
+  background-color: var(--hk-accent) !important;
+  color: var(--hk-on-accent) !important;
+}
+#academic-home .publications .abbr abbr a {
+  color: var(--hk-on-accent) !important;
+  background-color: transparent !important;
+}
+#academic-home .publications .links a.btn:not(.award) {
+  color: var(--hk-accent) !important;
+  border-color: var(--hk-accent) !important;
+  background-color: transparent;
+}
+#academic-home .publications .links a.btn:not(.award):is(:hover, :focus-visible, .active) {
+  color: var(--hk-on-accent) !important;
+  background-color: var(--hk-accent) !important;
+  border-color: var(--hk-accent) !important;
+}
+#academic-home .publications .title a:is(:hover, :focus-visible) {
+  color: var(--hk-hover);
+}
+#academic-home .featured-article-label,
+#academic-home .featured-article-label span {
+  color: var(--hk-gold) !important;
+}
+#academic-home .home-actions a:hover,
+#academic-home .home-actions a:focus-visible {
+  opacity: 1;
+  border-color: var(--hk-hover);
+  color: var(--hk-hover);
+}
+#academic-home .home-actions a:first-child:is(:hover, :focus-visible) {
+  background: var(--hk-hover);
+  color: var(--hk-on-accent);
+}
+#academic-home .home-socials a:is(:hover, :focus-visible),
+#academic-home .home-view-all:is(:hover, :focus-visible) {
+  color: var(--hk-hover);
 }
 </style>
 
