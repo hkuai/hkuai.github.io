@@ -10,33 +10,132 @@ description: Academic background, research experience and professional activitie
 ---
 
 <style>
-.hkuai-cv { --cv-accent: var(--global-theme-color, #b509ac); }
-.hkuai-cv .cv-grid { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2rem; align-items: start; }
-.hkuai-cv .cv-nav { position: sticky; top: 100px; display: flex; flex-direction: column; gap: .55rem; font-size: .88rem; }
-.hkuai-cv .cv-nav-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--global-text-color-light, #777); margin-bottom: .35rem; }
-.hkuai-cv .cv-nav a { color: var(--global-text-color); padding: .2rem .55rem; border-left: 2px solid transparent; text-decoration: none; }
-.hkuai-cv .cv-nav a:hover, .hkuai-cv .cv-nav a:focus-visible, .hkuai-cv .cv-nav a.active { color: var(--cv-accent); border-left-color: var(--cv-accent); }
-.hkuai-cv .cv-section { margin: 0 0 2.1rem; scroll-margin-top: 105px; }
-.hkuai-cv .cv-section h2 { font-size: 1.35rem; font-weight: 600; margin: 0 0 1rem; border: 0; padding: 0; }
-.hkuai-cv .cv-entry { border-left: 2px solid var(--cv-accent); padding-left: 1rem; margin-bottom: 1.15rem; }
-.hkuai-cv .cv-entry h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .3rem; line-height: 1.5; }
-.hkuai-cv .cv-entry p { margin: 0 0 .35rem; font-size: .95rem; line-height: 1.6; }
-.hkuai-cv .cv-meta { color: var(--global-text-color-light, #777); }
-.hkuai-cv .cv-honour { color: #a97916; font-weight: 600; }
-.hkuai-cv .cv-skills { display: flex; flex-wrap: wrap; gap: .45rem; }
-.hkuai-cv .cv-skills span { padding: .35rem .65rem; border: 1px solid var(--global-divider-color, #ddd); border-radius: 4px; font-size: .84rem; color: var(--cv-accent); background: color-mix(in srgb, var(--cv-accent) 9%, var(--global-bg-color, #fff)); }
+.hkuai-cv {
+  --cv-accent: var(--global-theme-color, #b509ac);
+  --cv-bg: var(--global-bg-color, #fff);
+  --cv-text: var(--global-text-color, #222);
+  --cv-line: var(--global-divider-color, #e5e5e5);
+  --cv-muted: #666b73;
+  --cv-soft: color-mix(in srgb, var(--cv-accent) 9%, var(--cv-bg));
+  --cv-gold: #9c6915;
+  color: var(--cv-text);
+}
+html[data-theme="dark"] .hkuai-cv {
+  --cv-muted: #b6b9c1;
+  --cv-gold: #e6b95e;
+}
+.hkuai-cv .cv-grid {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.hkuai-cv .cv-main { min-width: 0; }
+.hkuai-cv .cv-nav {
+  position: sticky; top: 95px;
+  display: flex; flex-direction: column; gap: .3rem;
+  font-size: .88rem;
+}
+.hkuai-cv .cv-nav-label {
+  font-size: .72rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--cv-muted);
+  margin: 0 0 .45rem .7rem;
+}
+.hkuai-cv .cv-nav a {
+  color: var(--cv-muted); padding: .5rem .7rem;
+  border-left: 3px solid transparent; text-decoration: none;
+  line-height: 1.4;
+}
+.hkuai-cv .cv-nav a:hover,
+.hkuai-cv .cv-nav a:focus-visible,
+.hkuai-cv .cv-nav a.active {
+  color: var(--cv-accent); border-left-color: var(--cv-accent);
+}
+.hkuai-cv .cv-nav a.active { font-weight: 600; }
+.hkuai-cv .cv-section { margin: 0 0 2.4rem; scroll-margin-top: 100px; }
+.hkuai-cv .cv-section h2 {
+  font-size: 1.55rem; font-weight: 600; letter-spacing: -.025em;
+  margin: 0 0 1rem; border: 0; padding: 0;
+}
+.hkuai-cv .cv-entry {
+  background: var(--cv-bg);
+  border: 1px solid var(--cv-line);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  margin: 0 0 .85rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hkuai-cv .cv-entry:hover {
+    transform: translateY(-3px);
+    border-color: var(--cv-accent);
+    background: color-mix(in srgb, var(--cv-accent) 2%, var(--cv-bg));
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--cv-accent) 11%, transparent);
+  }
+}
+.hkuai-cv .cv-entry-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: .75rem 1rem; margin-bottom: .35rem;
+}
+.hkuai-cv .cv-entry-header > div { min-width: 0; flex: 1; }
+.hkuai-cv .cv-entry h3 {
+  color: var(--cv-text); font-size: 1.07rem; font-weight: 650;
+  margin: 0 0 .25rem; line-height: 1.4;
+}
+.hkuai-cv .cv-entry p {
+  margin: 0 0 .35rem; font-size: .94rem; line-height: 1.6;
+}
+.hkuai-cv .cv-entry p:last-child { margin-bottom: 0; }
+.hkuai-cv .cv-entry .cv-degree {
+  color: var(--cv-accent); font-weight: 500; font-size: .93rem; margin: 0;
+}
+.hkuai-cv .cv-date {
+  flex: none; display: inline-block; white-space: nowrap;
+  background: var(--cv-soft); color: var(--cv-accent);
+  padding: .28rem .65rem; border-radius: 6px;
+  font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.hkuai-cv .cv-entry .cv-meta { color: var(--cv-muted); }
+.hkuai-cv .cv-entry .cv-grade { display: flex; gap: .5rem; align-items: baseline; color: var(--cv-muted); }
+.hkuai-cv .cv-grade strong { color: var(--cv-text); font-weight: 600; }
+.hkuai-cv .cv-entry .cv-honour { color: var(--cv-gold); font-weight: 600; }
+.hkuai-cv .cv-skills { display: flex; flex-wrap: wrap; gap: .5rem; }
+.hkuai-cv .cv-skills span {
+  padding: .35rem .7rem; border-radius: 6px;
+  font-size: .86rem; color: var(--cv-accent); background: var(--cv-soft);
+}
 .hkuai-cv .cv-download { display: flex; justify-content: flex-end; margin-bottom: 1.4rem; }
-.hkuai-cv .cv-download a { padding: .45rem .8rem; border: 1px solid var(--cv-accent); border-radius: 4px; text-decoration: none; color: var(--cv-accent); }
-@media (max-width: 767px) {
+.hkuai-cv .cv-download a {
+  padding: .45rem .85rem; border: 1px solid var(--cv-accent); border-radius: 6px;
+  text-decoration: none; color: var(--cv-accent); font-size: .9rem;
+}
+.hkuai-cv .cv-download a:hover { background: var(--cv-soft); }
+@media (max-width: 767.98px) {
   .hkuai-cv .cv-grid { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
-  .hkuai-cv .cv-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: .5rem; }
-  .hkuai-cv .cv-nav-label { width: 100%; }
+  .hkuai-cv .cv-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: .25rem .4rem; }
+  .hkuai-cv .cv-nav-label { width: 100%; margin-left: 0; }
+  .hkuai-cv .cv-nav a { border-left: 0; border-bottom: 2px solid transparent; padding: .4rem .5rem; }
+  .hkuai-cv .cv-nav a:hover, .hkuai-cv .cv-nav a:focus-visible, .hkuai-cv .cv-nav a.active { border-bottom-color: var(--cv-accent); }
   .hkuai-cv .cv-section { scroll-margin-top: 85px; }
 }
-@media print { .hkuai-cv .cv-nav, .hkuai-cv .cv-download { display: none; } .hkuai-cv .cv-grid { display: block; } }
+@media (max-width: 575.98px) {
+  .hkuai-cv .cv-entry { padding: .95rem 1rem; }
+  .hkuai-cv .cv-entry-header { flex-direction: column; gap: .45rem; }
+  .hkuai-cv .cv-entry .cv-grade { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hkuai-cv .cv-entry { transition: none; transform: none !important; }
+}
+@media print {
+  .hkuai-cv .cv-nav, .hkuai-cv .cv-download { display: none; }
+  .hkuai-cv .cv-grid { display: block; }
+  .hkuai-cv .cv-entry { break-inside: avoid; box-shadow: none; transform: none !important; }
+}
 </style>
 
-<div class="hkuai-cv">
+<div class="hkuai-cv" markdown="0">
   {% if page.cv_pdf %}
   <div class="cv-download"><a href="{{ page.cv_pdf | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV (PDF)</a></div>
   {% endif %}
@@ -46,49 +145,50 @@ description: Academic background, research experience and professional activitie
       <a href="#education">Education</a>
       <a href="#research-experience">Research Experience</a>
       <a href="#honours">Honours &amp; Recognition</a>
-      <a href="#memberships">Professional Memberships</a>
       <a href="#skills">Technical Skills</a>
     </nav>
     <div class="cv-main">
       <section id="education" class="cv-section">
         <h2>Education</h2>
-        
         <div class="cv-entry">
           <div class="cv-entry-header">
-            <h3>Delft University of Technology (TU Delft)</h3>
+            <div>
+              <h3>Delft University of Technology (TU Delft)</h3>
+              <p class="cv-degree">PhD Candidate</p>
+            </div>
             <span class="cv-date">2023 – Present</span>
           </div>
-          <p>PhD Candidate</p>
           <p class="cv-meta">Structural health monitoring, satellite remote sensing and structural modelling</p>
         </div>
-        
         <div class="cv-entry">
           <div class="cv-entry-header">
-            <h3>Politecnico di Milano</h3>
+            <div>
+              <h3>Politecnico di Milano</h3>
+              <p class="cv-degree">Master's degree</p>
+            </div>
             <span class="cv-date">2019 – 2022</span>
           </div>
-          <p>Master's degree</p>
-          <p>Final grade: <strong>110/110 cum laude</strong></p>
+          <p class="cv-grade"><span>Final grade:</span> <strong>110/110 cum laude</strong></p>
         </div>
-        
         <div class="cv-entry">
           <div class="cv-entry-header">
-            <h3>Politecnico di Torino</h3>
+            <div>
+              <h3>Politecnico di Torino</h3>
+              <p class="cv-degree">Master's degree</p>
+            </div>
             <span class="cv-date">2019 – 2022</span>
           </div>
-          <p>Master's degree</p>
-          <p>Final grade: <strong>110/110 cum laude</strong></p>
+          <p class="cv-grade"><span>Final grade:</span> <strong>110/110 cum laude</strong></p>
         </div>
-
         <div class="cv-entry">
           <div class="cv-entry-header">
-            <h3>Alta Scuola Politecnica</h3>
+            <div>
+              <h3>Alta Scuola Politecnica</h3>
+              <p class="cv-degree">Honours Programme</p>
+            </div>
             <span class="cv-date">2020 – 2022</span>
           </div>
-          <p>Honor program</p>
         </div>
-    
-        <!-- Add verified degree titles, dates, and undergraduate education here. -->
       </section>
       <section id="research-experience" class="cv-section">
         <h2>Research Experience</h2>
@@ -112,12 +212,7 @@ description: Academic background, research experience and professional activitie
           <p><a href="https://doi.org/10.1016/j.engstruct.2026.122103" target="_blank" rel="noopener">Identification of Mechanism-Specific Persistent Scatterers for Enhancing MT-InSAR in Structural Health Monitoring Applications</a></p>
         </div>
       </section>
-      <section id="memberships" class="cv-section">
-        <h2>Professional Memberships</h2>
-        <div class="cv-entry">
-          <h3>International Association for Life-Cycle Civil Engineering (IALCCE)</h3>
-        </div>
-      </section>
+      <!-- Add Professional Memberships here after confirming membership details. -->
       <section id="skills" class="cv-section">
         <h2>Technical Skills</h2>
         <div class="cv-skills"><span>Python</span><span>MT-InSAR</span><span>SARPROZ</span><span>DIANA FEA</span><span>Numerical modelling</span><span>Machine learning</span><span>Spatial data analysis</span></div>
@@ -138,6 +233,7 @@ description: Academic background, research experience and professional activitie
     sections.forEach(function (section) {
       if (section.getBoundingClientRect().top <= 130) current = section;
     });
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
     if (!current) return;
     links.forEach(function (link) {
       var active = link.getAttribute('href') === '#' + current.id;
