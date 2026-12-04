@@ -154,7 +154,7 @@ html[data-theme="dark"] .hkuai-cv {
         <div class="cv-entry">
           <div class="cv-entry-header">
             <div>
-              <h3>Delft University of Technology (TU Delft)</h3>
+              <h3>Delft University of Technology</h3>
               <p class="cv-degree">PhD Candidate</p>
             </div>
             <span class="cv-date">2023 – Present</span>
@@ -190,6 +190,7 @@ html[data-theme="dark"] .hkuai-cv {
             <span class="cv-date">2020 – 2022</span>
           </div>
         </div>
+      <!-- 
       </section>
       <section id="research-experience" class="cv-section">
         <h2>Research Experience</h2>
@@ -205,6 +206,7 @@ html[data-theme="dark"] .hkuai-cv {
         </div>
         <p><a href="{{ '/publications/' | relative_url }}">View publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
       </section>
+      -->
       <section id="honours" class="cv-section">
         <h2>Honours &amp; Recognition</h2>
         <div class="cv-entry">
