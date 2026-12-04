@@ -4,7 +4,7 @@ permalink: /cv/
 title: CV
 nav: true
 nav_order: 3
-description: Academic background, research experience and professional activities.
+description:
 # Uncomment after uploading your actual CV PDF to assets/pdf/CV.pdf:
 # cv_pdf: /assets/pdf/CV.pdf
 ---
