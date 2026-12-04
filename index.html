@@ -6,20 +6,19 @@
     initTheme();
   </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">about <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style>
 #academic-home {
-  --home-accent: #176b91;
-  --home-muted: #637181;
-  --home-line: #e2e8ee;
-  --home-soft: #edf3f7;
+  --home-accent: var(--global-theme-color, #b509ac);
+  --home-muted: var(--global-text-color-light, #707070);
+  --home-line: var(--global-divider-color, #e5e5e5);
+  --home-soft: #f9edf8;
+  --home-soft: color-mix(in srgb, var(--home-accent) 9%, var(--global-bg-color, #fff));
   --home-gold: #9c6915;
   color: var(--global-text-color, inherit);
   max-width: 1080px;
   margin: 0 auto;
 }
 html[data-theme="dark"] #academic-home {
-  --home-accent: #89c6e8;
-  --home-muted: #b0bbc8;
-  --home-line: #3b4651;
-  --home-soft: #243543;
+  --home-soft: #342733;
+  --home-soft: color-mix(in srgb, var(--home-accent) 13%, var(--global-bg-color, #1c1c1d));
   --home-gold: #e6b95e;
 }
 #academic-home .home-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:clamp(1.5rem,5vw,3.8rem);align-items:start;padding:1.6rem 0 2.2rem;}
@@ -30,8 +29,7 @@ html[data-theme="dark"] #academic-home {
 #academic-home .home-intro p {line-height:1.7;margin-bottom:.8rem;}
 #academic-home .home-actions {display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem;}
 #academic-home .home-actions a {font-size:.88rem;font-weight:600;border:1px solid var(--home-accent);border-radius:5px;padding:.45rem .8rem;color:var(--home-accent);text-decoration:none;}
-#academic-home .home-actions a:first-child {background:var(--home-accent);color:#fff;}
-html[data-theme="dark"] #academic-home .home-actions a:first-child {color:#172331;}
+#academic-home .home-actions a:first-child {background:var(--home-accent);color:var(--global-hover-text-color, #fff);}
 #academic-home .home-actions a:hover {opacity:.78;}
 #academic-home .home-profile {text-align:center;min-width:0;}
 #academic-home .home-profile img {display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,.10);}
