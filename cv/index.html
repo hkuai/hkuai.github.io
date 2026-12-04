@@ -5,31 +5,130 @@
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://hkuai.github.io/cv/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
   </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Hao</span> Kuai </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/cv/">CV <span class="sr-only">(current)</span> </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">CV</h1> <p class="post-description">Academic background, research experience and professional activities.</p> </header> <article> <style>
-.hkuai-cv { --cv-accent: var(--global-theme-color, #b509ac); }
-.hkuai-cv .cv-grid { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 2rem; align-items: start; }
-.hkuai-cv .cv-nav { position: sticky; top: 100px; display: flex; flex-direction: column; gap: .55rem; font-size: .88rem; }
-.hkuai-cv .cv-nav-label { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--global-text-color-light, #777); margin-bottom: .35rem; }
-.hkuai-cv .cv-nav a { color: var(--global-text-color); padding: .2rem .55rem; border-left: 2px solid transparent; text-decoration: none; }
-.hkuai-cv .cv-nav a:hover, .hkuai-cv .cv-nav a:focus-visible, .hkuai-cv .cv-nav a.active { color: var(--cv-accent); border-left-color: var(--cv-accent); }
-.hkuai-cv .cv-section { margin: 0 0 2.1rem; scroll-margin-top: 105px; }
-.hkuai-cv .cv-section h2 { font-size: 1.35rem; font-weight: 600; margin: 0 0 1rem; border: 0; padding: 0; }
-.hkuai-cv .cv-entry { border-left: 2px solid var(--cv-accent); padding-left: 1rem; margin-bottom: 1.15rem; }
-.hkuai-cv .cv-entry h3 { font-size: 1rem; font-weight: 600; margin: 0 0 .3rem; line-height: 1.5; }
-.hkuai-cv .cv-entry p { margin: 0 0 .35rem; font-size: .95rem; line-height: 1.6; }
-.hkuai-cv .cv-meta { color: var(--global-text-color-light, #777); }
-.hkuai-cv .cv-honour { color: #a97916; font-weight: 600; }
-.hkuai-cv .cv-skills { display: flex; flex-wrap: wrap; gap: .45rem; }
-.hkuai-cv .cv-skills span { padding: .35rem .65rem; border: 1px solid var(--global-divider-color, #ddd); border-radius: 4px; font-size: .84rem; color: var(--cv-accent); background: color-mix(in srgb, var(--cv-accent) 9%, var(--global-bg-color, #fff)); }
+.hkuai-cv {
+  --cv-accent: var(--global-theme-color, #b509ac);
+  --cv-bg: var(--global-bg-color, #fff);
+  --cv-text: var(--global-text-color, #222);
+  --cv-line: var(--global-divider-color, #e5e5e5);
+  --cv-muted: #666b73;
+  --cv-soft: color-mix(in srgb, var(--cv-accent) 9%, var(--cv-bg));
+  --cv-gold: #9c6915;
+  color: var(--cv-text);
+}
+html[data-theme="dark"] .hkuai-cv {
+  --cv-muted: #b6b9c1;
+  --cv-gold: #e6b95e;
+}
+.hkuai-cv .cv-grid {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.hkuai-cv .cv-main { min-width: 0; }
+.hkuai-cv .cv-nav {
+  position: sticky; top: 95px;
+  display: flex; flex-direction: column; gap: .3rem;
+  font-size: .88rem;
+}
+.hkuai-cv .cv-nav-label {
+  font-size: .72rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--cv-muted);
+  margin: 0 0 .45rem .7rem;
+}
+.hkuai-cv .cv-nav a {
+  color: var(--cv-muted); padding: .5rem .7rem;
+  border-left: 3px solid transparent; text-decoration: none;
+  line-height: 1.4;
+}
+.hkuai-cv .cv-nav a:hover,
+.hkuai-cv .cv-nav a:focus-visible,
+.hkuai-cv .cv-nav a.active {
+  color: var(--cv-accent); border-left-color: var(--cv-accent);
+}
+.hkuai-cv .cv-nav a.active { font-weight: 600; }
+.hkuai-cv .cv-section { margin: 0 0 2.4rem; scroll-margin-top: 100px; }
+.hkuai-cv .cv-section h2 {
+  font-size: 1.55rem; font-weight: 600; letter-spacing: -.025em;
+  margin: 0 0 1rem; border: 0; padding: 0;
+}
+.hkuai-cv .cv-entry {
+  background: var(--cv-bg);
+  border: 1px solid var(--cv-line);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem;
+  margin: 0 0 .85rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hkuai-cv .cv-entry:hover {
+    transform: translateY(-3px);
+    border-color: var(--cv-accent);
+    background: color-mix(in srgb, var(--cv-accent) 2%, var(--cv-bg));
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--cv-accent) 11%, transparent);
+  }
+}
+.hkuai-cv .cv-entry-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: .75rem 1rem; margin-bottom: .35rem;
+}
+.hkuai-cv .cv-entry-header > div { min-width: 0; flex: 1; }
+.hkuai-cv .cv-entry h3 {
+  color: var(--cv-text); font-size: 1.07rem; font-weight: 650;
+  margin: 0 0 .25rem; line-height: 1.4;
+}
+.hkuai-cv .cv-entry p {
+  margin: 0 0 .35rem; font-size: .94rem; line-height: 1.6;
+}
+.hkuai-cv .cv-entry p:last-child { margin-bottom: 0; }
+.hkuai-cv .cv-entry .cv-degree {
+  color: var(--cv-accent); font-weight: 500; font-size: .93rem; margin: 0;
+}
+.hkuai-cv .cv-date {
+  flex: none; display: inline-block; white-space: nowrap;
+  background: var(--cv-soft); color: var(--cv-accent);
+  padding: .28rem .65rem; border-radius: 6px;
+  font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+.hkuai-cv .cv-entry .cv-meta { color: var(--cv-muted); }
+.hkuai-cv .cv-entry .cv-grade { display: flex; gap: .5rem; align-items: baseline; color: var(--cv-muted); }
+.hkuai-cv .cv-grade strong { color: var(--cv-text); font-weight: 600; }
+.hkuai-cv .cv-entry .cv-honour { color: var(--cv-gold); font-weight: 600; }
+.hkuai-cv .cv-skills { display: flex; flex-wrap: wrap; gap: .5rem; }
+.hkuai-cv .cv-skills span {
+  padding: .35rem .7rem; border-radius: 6px;
+  font-size: .86rem; color: var(--cv-accent); background: var(--cv-soft);
+}
 .hkuai-cv .cv-download { display: flex; justify-content: flex-end; margin-bottom: 1.4rem; }
-.hkuai-cv .cv-download a { padding: .45rem .8rem; border: 1px solid var(--cv-accent); border-radius: 4px; text-decoration: none; color: var(--cv-accent); }
-@media (max-width: 767px) {
+.hkuai-cv .cv-download a {
+  padding: .45rem .85rem; border: 1px solid var(--cv-accent); border-radius: 6px;
+  text-decoration: none; color: var(--cv-accent); font-size: .9rem;
+}
+.hkuai-cv .cv-download a:hover { background: var(--cv-soft); }
+@media (max-width: 767.98px) {
   .hkuai-cv .cv-grid { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
-  .hkuai-cv .cv-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: .5rem; }
-  .hkuai-cv .cv-nav-label { width: 100%; }
+  .hkuai-cv .cv-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: .25rem .4rem; }
+  .hkuai-cv .cv-nav-label { width: 100%; margin-left: 0; }
+  .hkuai-cv .cv-nav a { border-left: 0; border-bottom: 2px solid transparent; padding: .4rem .5rem; }
+  .hkuai-cv .cv-nav a:hover, .hkuai-cv .cv-nav a:focus-visible, .hkuai-cv .cv-nav a.active { border-bottom-color: var(--cv-accent); }
   .hkuai-cv .cv-section { scroll-margin-top: 85px; }
 }
-@media print { .hkuai-cv .cv-nav, .hkuai-cv .cv-download { display: none; } .hkuai-cv .cv-grid { display: block; } }
-</style> <div class="hkuai-cv"> <div class="cv-grid"> <nav class="cv-nav" aria-label="CV sections"> <div class="cv-nav-label">Contents</div> <a href="#education">Education</a> <a href="#research-experience">Research Experience</a> <a href="#honours">Honours &amp; Recognition</a> <a href="#memberships">Professional Memberships</a> <a href="#skills">Technical Skills</a> </nav> <div class="cv-main"> <section id="education" class="cv-section"> <h2>Education</h2> <div class="cv-entry"> <div class="cv-entry-header"> <h3>Delft University of Technology (TU Delft)</h3> <span class="cv-date">2023 – Present</span> </div> <p>PhD Candidate</p> <p class="cv-meta">Structural health monitoring, satellite remote sensing and structural modelling</p> </div> <div class="cv-entry"> <div class="cv-entry-header"> <h3>Politecnico di Milano</h3> <span class="cv-date">2019 – 2022</span> </div> <p>Master's degree</p> <p>Final grade: <strong>110/110 cum laude</strong></p> </div> <div class="cv-entry"> <div class="cv-entry-header"> <h3>Politecnico di Torino</h3> <span class="cv-date">2019 – 2022</span> </div> <p>Master's degree</p> <p>Final grade: <strong>110/110 cum laude</strong></p> </div> <div class="cv-entry"> <div class="cv-entry-header"> <h3>Alta Scuola Politecnica</h3> <span class="cv-date">2020 – 2022</span> </div> <p>Honor program</p> </div> </section> <section id="research-experience" class="cv-section"> <h2>Research Experience</h2> <div class="cv-entry"> <h3>Satellite-Based Structural Health Monitoring</h3> <p class="cv-meta">Delft University of Technology</p> <p>Integration of multi-temporal interferometric synthetic aperture radar (MT-InSAR), structural modelling and probabilistic methods for civil infrastructure monitoring.</p> <p>Research includes deformation anomaly warning, mechanism-specific persistent scatterer selection and satellite-based bridge monitoring.</p> </div> <div class="cv-entry"> <h3>SafeBridge</h3> <p>Development of open-source tools for translating InSAR displacement time series into actionable damage indicators for infrastructure monitoring.</p> </div> <p><a href="/publications/">View publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p> </section> <section id="honours" class="cv-section"> <h2>Honours &amp; Recognition</h2> <div class="cv-entry"> <h3 class="cv-honour"> <i class="fa-solid fa-award" aria-hidden="true"></i> Featured Article</h3> <p class="cv-meta">Engineering Structures, 2026</p> <p><a href="https://doi.org/10.1016/j.engstruct.2026.122103" target="_blank" rel="noopener">Identification of Mechanism-Specific Persistent Scatterers for Enhancing MT-InSAR in Structural Health Monitoring Applications</a></p> </div> </section> <section id="memberships" class="cv-section"> <h2>Professional Memberships</h2> <div class="cv-entry"> <h3>International Association for Life-Cycle Civil Engineering (IALCCE)</h3> </div> </section> <section id="skills" class="cv-section"> <h2>Technical Skills</h2> <div class="cv-skills"> <span>Python</span><span>MT-InSAR</span><span>SARPROZ</span><span>DIANA FEA</span><span>Numerical modelling</span><span>Machine learning</span><span>Spatial data analysis</span> </div> </section> </div> </div> </div> <script>
+@media (max-width: 575.98px) {
+  .hkuai-cv .cv-entry { padding: .95rem 1rem; }
+  .hkuai-cv .cv-entry-header { flex-direction: column; gap: .45rem; }
+  .hkuai-cv .cv-entry .cv-grade { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hkuai-cv .cv-entry { transition: none; transform: none !important; }
+}
+@media print {
+  .hkuai-cv .cv-nav, .hkuai-cv .cv-download { display: none; }
+  .hkuai-cv .cv-grid { display: block; }
+  .hkuai-cv .cv-entry { break-inside: avoid; box-shadow: none; transform: none !important; }
+}
+</style> <div class="hkuai-cv"> <div class="cv-grid"> <nav class="cv-nav" aria-label="CV sections"> <div class="cv-nav-label">Contents</div> <a href="#education">Education</a> <a href="#research-experience">Research Experience</a> <a href="#honours">Honours &amp; Recognition</a> <a href="#skills">Technical Skills</a> </nav> <div class="cv-main"> <section id="education" class="cv-section"> <h2>Education</h2> <div class="cv-entry"> <div class="cv-entry-header"> <div> <h3>Delft University of Technology (TU Delft)</h3> <p class="cv-degree">PhD Candidate</p> </div> <span class="cv-date">2023 – Present</span> </div> <p class="cv-meta">Structural health monitoring, satellite remote sensing and structural modelling</p> </div> <div class="cv-entry"> <div class="cv-entry-header"> <div> <h3>Politecnico di Milano</h3> <p class="cv-degree">Master's degree</p> </div> <span class="cv-date">2019 – 2022</span> </div> <p class="cv-grade"><span>Final grade:</span> <strong>110/110 cum laude</strong></p> </div> <div class="cv-entry"> <div class="cv-entry-header"> <div> <h3>Politecnico di Torino</h3> <p class="cv-degree">Master's degree</p> </div> <span class="cv-date">2019 – 2022</span> </div> <p class="cv-grade"><span>Final grade:</span> <strong>110/110 cum laude</strong></p> </div> <div class="cv-entry"> <div class="cv-entry-header"> <div> <h3>Alta Scuola Politecnica</h3> <p class="cv-degree">Honours Programme</p> </div> <span class="cv-date">2020 – 2022</span> </div> </div> </section> <section id="research-experience" class="cv-section"> <h2>Research Experience</h2> <div class="cv-entry"> <h3>Satellite-Based Structural Health Monitoring</h3> <p class="cv-meta">Delft University of Technology</p> <p>Integration of multi-temporal interferometric synthetic aperture radar (MT-InSAR), structural modelling and probabilistic methods for civil infrastructure monitoring.</p> <p>Research includes deformation anomaly warning, mechanism-specific persistent scatterer selection and satellite-based bridge monitoring.</p> </div> <div class="cv-entry"> <h3>SafeBridge</h3> <p>Development of open-source tools for translating InSAR displacement time series into actionable damage indicators for infrastructure monitoring.</p> </div> <p><a href="/publications/">View publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p> </section> <section id="honours" class="cv-section"> <h2>Honours &amp; Recognition</h2> <div class="cv-entry"> <h3 class="cv-honour"> <i class="fa-solid fa-award" aria-hidden="true"></i> Featured Article</h3> <p class="cv-meta">Engineering Structures, 2026</p> <p><a href="https://doi.org/10.1016/j.engstruct.2026.122103" target="_blank" rel="noopener">Identification of Mechanism-Specific Persistent Scatterers for Enhancing MT-InSAR in Structural Health Monitoring Applications</a></p> </div> </section> <section id="skills" class="cv-section"> <h2>Technical Skills</h2> <div class="cv-skills"> <span>Python</span><span>MT-InSAR</span><span>SARPROZ</span><span>DIANA FEA</span><span>Numerical modelling</span><span>Machine learning</span><span>Spatial data analysis</span> </div> </section> </div> </div> </div> <script>
 (function () {
   var root = document.querySelector('.hkuai-cv');
   if (!root) return;
@@ -40,6 +139,7 @@
     sections.forEach(function (section) {
       if (section.getBoundingClientRect().top <= 130) current = section;
     });
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
     if (!current) return;
     links.forEach(function (link) {
       var active = link.getAttribute('href') === '#' + current.id;
