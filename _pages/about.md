@@ -64,6 +64,71 @@ html[data-theme="dark"] #academic-home {
   #academic-home .home-intro {grid-row:2;}
   #academic-home .home-section {padding-top:1.25rem;}
 }
+
+/* Larger previews for Selected Publications only. */
+#academic-home .publications ol.bibliography > li > .row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 24px;
+  margin-left: 0;
+  margin-right: 0;
+}
+#academic-home .publications ol.bibliography > li > .row > .abbr {
+  flex: 0 0 clamp(140px, 24%, 240px);
+  width: clamp(140px, 24%, 240px);
+  max-width: 240px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+#academic-home .publications ol.bibliography > li > .row > .abbr + div {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+}
+#academic-home .publications .abbr abbr {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  line-height: 1.3;
+  text-align: center;
+}
+#academic-home .publications .abbr picture {
+  display: block;
+  width: 100%;
+}
+#academic-home .publications img.preview,
+#academic-home .publications .preview img,
+#academic-home .publications .abbr img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  border-radius: 6px;
+  margin: 8px 0 0;
+}
+@media (max-width: 575.98px) {
+  #academic-home .publications ol.bibliography > li > .row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #academic-home .publications ol.bibliography > li > .row > .abbr {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 240px;
+  }
+  #academic-home .publications ol.bibliography > li > .row > .abbr + div {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
 </style>
 
 <div id="academic-home" markdown="0">
