@@ -4,22 +4,52 @@
   }
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/icon.png?v=255bf9e23efe6aa7326525bbbfa734a2"> <link rel="apple-touch-icon" href="/assets/img/icon.png?v=255bf9e23efe6aa7326525bbbfa734a2"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://hkuai.github.io/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
-  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">about <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style>
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item active"> <a class="nav-link" href="/">about <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style>
+/* Shared HK palette: light blue / dark purple.
+   Keep this block identical on About, Publications and CV. */
+html:root {
+  --hk-bg: #ffffff;
+  --hk-accent: #176b91;
+  --hk-hover: #104e70;
+  --hk-soft: #eaf3f8;
+  --hk-text: #222222;
+  --hk-muted: #64748b;
+  --hk-line: #e2e8f0;
+  --hk-on-accent: #ffffff;
+  --hk-gold: #9c6915;
+}
+html[data-theme="dark"] {
+  --hk-bg: #1c1c1d;
+  --hk-accent: #d28af0;
+  --hk-hover: #e5b6ff;
+  --hk-soft: #382641;
+  --hk-text: #e8e8e8;
+  --hk-muted: #a8a8b3;
+  --hk-line: #38383d;
+  --hk-on-accent: #201426;
+  --hk-gold: #e6b95e;
+}
+/* Override al-folio's colour tokens, including navbar and link states.
+   Values remain live when the theme toggle changes data-theme. */
+html:root, html[data-theme="dark"] {
+  --global-bg-color: var(--hk-bg) !important;
+  --global-text-color: var(--hk-text) !important;
+  --global-text-color-light: var(--hk-muted) !important;
+  --global-theme-color: var(--hk-accent) !important;
+  --global-hover-color: var(--hk-hover) !important;
+  --global-hover-text-color: var(--hk-on-accent) !important;
+  --global-divider-color: var(--hk-line) !important;
+}
+
 #academic-home {
-  --home-accent: var(--global-theme-color, #b509ac);
-  --home-muted: var(--global-text-color-light, #707070);
-  --home-line: var(--global-divider-color, #e5e5e5);
-  --home-soft: #f9edf8;
-  --home-soft: color-mix(in srgb, var(--home-accent) 9%, var(--global-bg-color, #fff));
-  --home-gold: #9c6915;
+  --home-accent: var(--hk-accent);
+  --home-muted: var(--hk-muted);
+  --home-line: var(--hk-line);
+  --home-soft: var(--hk-soft);
+  --home-gold: var(--hk-gold);
   color: var(--global-text-color, inherit);
   max-width: 1080px;
   margin: 0 auto;
-}
-html[data-theme="dark"] #academic-home {
-  --home-soft: #342733;
-  --home-soft: color-mix(in srgb, var(--home-accent) 13%, var(--global-bg-color, #1c1c1d));
-  --home-gold: #e6b95e;
 }
 #academic-home .home-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:clamp(1.5rem,5vw,3.8rem);align-items:start;padding:1.6rem 0 2.2rem;}
 #academic-home h1 {font-size:clamp(2.4rem,5vw,3.6rem);font-weight:400;line-height:1.1;letter-spacing:-.045em;margin:0 0 .65rem;}
@@ -29,7 +59,7 @@ html[data-theme="dark"] #academic-home {
 #academic-home .home-intro p {line-height:1.7;margin-bottom:.8rem;}
 #academic-home .home-actions {display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem;}
 #academic-home .home-actions a {font-size:.88rem;font-weight:600;border:1px solid var(--home-accent);border-radius:5px;padding:.45rem .8rem;color:var(--home-accent);text-decoration:none;}
-#academic-home .home-actions a:first-child {background:var(--home-accent);color:var(--global-hover-text-color, #fff);}
+#academic-home .home-actions a:first-child {background:var(--home-accent);color:var(--hk-on-accent);}
 #academic-home .home-actions a:hover {opacity:.78;}
 #academic-home .home-profile {text-align:center;min-width:0;}
 #academic-home .home-profile img {display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,.10);}
@@ -128,6 +158,47 @@ html[data-theme="dark"] #academic-home {
     max-width: 100%;
   }
 }
+
+/* Venue badges and publication controls follow the current mode. */
+#academic-home .publications .abbr abbr {
+  background-color: var(--hk-accent) !important;
+  color: var(--hk-on-accent) !important;
+}
+#academic-home .publications .abbr abbr a {
+  color: var(--hk-on-accent) !important;
+  background-color: transparent !important;
+}
+#academic-home .publications .links a.btn:not(.award) {
+  color: var(--hk-accent) !important;
+  border-color: var(--hk-accent) !important;
+  background-color: transparent;
+}
+#academic-home .publications .links a.btn:not(.award):is(:hover, :focus-visible, .active) {
+  color: var(--hk-on-accent) !important;
+  background-color: var(--hk-accent) !important;
+  border-color: var(--hk-accent) !important;
+}
+#academic-home .publications .title a:is(:hover, :focus-visible) {
+  color: var(--hk-hover);
+}
+#academic-home .featured-article-label,
+#academic-home .featured-article-label span {
+  color: var(--hk-gold) !important;
+}
+#academic-home .home-actions a:hover,
+#academic-home .home-actions a:focus-visible {
+  opacity: 1;
+  border-color: var(--hk-hover);
+  color: var(--hk-hover);
+}
+#academic-home .home-actions a:first-child:is(:hover, :focus-visible) {
+  background: var(--hk-hover);
+  color: var(--hk-on-accent);
+}
+#academic-home .home-socials a:is(:hover, :focus-visible),
+#academic-home .home-view-all:is(:hover, :focus-visible) {
+  color: var(--hk-hover);
+}
 </style> <div id="academic-home"> <section class="home-hero" aria-label="About me"> <div class="home-intro"> <h1> <strong>Hao</strong> Kuai</h1> <p class="home-role">PhD Candidate · TU Delft</p> <p class="home-focus">Structural Health Monitoring &amp; Remote Sensing</p> <p>I am a PhD candidate at Delft University of Technology (TU Delft), working on satellite-based structural health monitoring of civil infrastructure.</p> <p>My research integrates Multi-Temporal Interferometric Synthetic Aperture Radar (MT-InSAR), structural modelling, and probabilistic methods for large-scale infrastructure monitoring, damage identification, and early warning.</p> <div class="home-actions"> <a href="/publications/">Publications</a> <a href="mailto:h.kuai@tudelft.nl">Contact</a> </div> </div> <div class="home-profile"> <img src="/assets/img/prof_pic.jpg" alt="Portrait of Hao Kuai" loading="eager" width="240" height="320"> <p class="home-location">Delft, The Netherlands</p> <div class="home-socials" aria-label="Academic and social profiles"> <a href="mailto:h.kuai@tudelft.nl"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a> <a href="https://scholar.google.com/citations?user=c2vO1n8AAAAJ%26hl%3Dzh-CN%26oi%3Dao" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a> <a href="https://orcid.org/0009-0008-9573-3229" target="_blank" rel="noopener noreferrer"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a> <a href="https://www.researchgate.net/profile/Hao-Kuai" target="_blank" rel="noopener noreferrer"><i class="ai ai-researchgate" aria-hidden="true"></i>ResearchGate</a> <a href="https://www.linkedin.com/in/hao-kuai/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a> </div> </div> </section> <section class="home-section" aria-labelledby="home-interests"> <h2 id="home-interests">Research Interests</h2> <div class="home-tags"> <span>Structural Health Monitoring</span> <span>Multi-Temporal InSAR (MT-InSAR)</span> <span>Reliability-Based Early Warning</span> <span>Digital Monitoring of Civil Infrastructure</span> </div> </section> <section class="home-section" aria-labelledby="home-papers"> <div class="home-section-head"> <h2 id="home-papers">Selected Publications</h2> <a class="home-view-all" href="/publications/">View all publications →</a> </div> <div class="publications"> <h2 class="bibliography">2027</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">Autom. Constr.</abbr> <figure> <picture> <img src="/assets/img/publication_preview/automation-in-construction_2027.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="automation-in-construction_2027.png" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="kuai2027probabilistic" class="col-sm-8"> <div class="title">Probabilistic Framework for Infrastructure Deformation Anomaly Warning Using InSAR Observations</div> <div class="author"> <em>Hao Kuai</em>, Na Hao, Pantelis Karamitopoulos, Alice Cicirello, and Giorgia Giardina </div> <div class="periodical"> <em>Automation in Construction</em>, Jan 2027 </div> <div class="periodical"> </div> <div class="links"> <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a> <a href="https://doi.org/10.1016/j.autcon.2026.107396" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="abstract hidden"> <p>Interferometric Synthetic Aperture Radar (InSAR) offers a low-cost, wide-area solution for near continuous infrastructure monitoring. However, translating InSAR observations into automated anomaly warnings remains challenging because displacements are relative, affected by uncertainty, and acquired along line of sight (LOS). This paper introduces a probabilistic warning framework that accounts for these factors. LOS displacements are modelled through a Gaussian distribution. A limit state function is defined to describe the displacement exceedance, and the time-dependent probability of exceedance is evaluated. Instead of a fixed threshold, warnings are identified through abrupt increases in exceedance probability. The framework is tested using three case studies of quay walls in Amsterdam, The Netherlands, providing timely anomaly warnings and issued no warnings for the non-collapse case. Results demonstrate the potential of a probabilistic interpretation of InSAR time series for deformation anomaly warning.</p> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">kuai2027probabilistic</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{Probabilistic Framework for Infrastructure Deformation Anomaly Warning Using {{InSAR}} Observations}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Kuai, Hao and Hao, Na and Karamitopoulos, Pantelis and Cicirello, Alice and Giardina, Giorgia}</span><span class="p">,</span>
@@ -220,13 +291,6 @@ ninja.data = [{
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
-          },
-        },{id: "nav-cv",
-          title: "CV",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/cv/";
           },
         },{
         id: 'social-email',
