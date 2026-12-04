@@ -1,52 +1,159 @@
 ---
-layout: about
+layout: default
 title: about
 permalink: /
-subtitle: Structural Health Monitoring | Remote Sensing | TU Delft
-
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info:
-
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
-
-announcements:
-  enabled: false # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
-
-latest_posts:
-  enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+description: Structural health monitoring and satellite-based remote sensing for civil infrastructure.
 ---
 
 <style>
-@media (min-width: 576px) {
-  .profile {
-    width: 22% !important;
-    max-width: 240px;
-    margin-left: 30px;
-  }
+#academic-home {
+  --home-accent: #176b91;
+  --home-muted: #637181;
+  --home-line: #e2e8ee;
+  --home-soft: #edf3f7;
+  --home-gold: #9c6915;
+  color: var(--global-text-color, inherit);
+  max-width: 1080px;
+  margin: 0 auto;
 }
-
-.profile .more-info,
-.profile .more-info p {
-  font-family: inherit !important;
-  font-size: 0.9rem;
-  text-align: center;
-  line-height: 1.5;
+html[data-theme="dark"] #academic-home {
+  --home-accent: #89c6e8;
+  --home-muted: #b0bbc8;
+  --home-line: #3b4651;
+  --home-soft: #243543;
+  --home-gold: #e6b95e;
+}
+#academic-home .home-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:clamp(1.5rem,5vw,3.8rem);align-items:start;padding:1.6rem 0 2.2rem;}
+#academic-home h1 {font-size:clamp(2.4rem,5vw,3.6rem);font-weight:400;line-height:1.1;letter-spacing:-.045em;margin:0 0 .65rem;}
+#academic-home h1 strong {font-weight:700;}
+#academic-home .home-role {color:var(--home-accent);font-size:1.12rem;font-weight:600;margin:0 0 .35rem;}
+#academic-home .home-focus {color:var(--home-muted);font-size:.98rem;margin:0 0 1.4rem;}
+#academic-home .home-intro p {line-height:1.7;margin-bottom:.8rem;}
+#academic-home .home-actions {display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem;}
+#academic-home .home-actions a {font-size:.88rem;font-weight:600;border:1px solid var(--home-accent);border-radius:5px;padding:.45rem .8rem;color:var(--home-accent);text-decoration:none;}
+#academic-home .home-actions a:first-child {background:var(--home-accent);color:#fff;}
+html[data-theme="dark"] #academic-home .home-actions a:first-child {color:#172331;}
+#academic-home .home-actions a:hover {opacity:.78;}
+#academic-home .home-profile {text-align:center;min-width:0;}
+#academic-home .home-profile img {display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,.10);}
+#academic-home .home-location {font-size:.84rem;color:var(--home-muted);margin:.8rem 0 .6rem;}
+#academic-home .home-socials {display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem .6rem;}
+#academic-home .home-socials a {display:inline-flex;align-items:center;gap:.3rem;color:var(--home-accent);font-size:.8rem;text-decoration:none;white-space:nowrap;}
+#academic-home .home-socials a:hover {text-decoration:underline;}
+#academic-home .home-socials i {font-size:1rem;}
+#academic-home .home-section {border:0;border-top:1px solid var(--home-line);padding:1.65rem 0 0;margin:0 0 2rem;}
+#academic-home .home-section h2 {font-size:1.55rem;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 1rem;padding:0;border:0;}
+#academic-home .home-tags {display:flex;flex-wrap:wrap;gap:.55rem;}
+#academic-home .home-tags span {background:var(--home-soft);border-radius:5px;padding:.42rem .68rem;color:var(--home-accent);font-size:.85rem;line-height:1.4;}
+#academic-home .home-section-head {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
+#academic-home .home-section-head h2 {margin:0;}
+#academic-home .home-view-all {color:var(--home-accent);font-size:.86rem;font-weight:600;text-decoration:none;}
+#academic-home .home-view-all:hover {text-decoration:underline;}
+#academic-home .publications {margin-top:0!important;}
+#academic-home .publications h2.bibliography,#academic-home .publications h2.year,#academic-home .publications h3.bibliography {display:none!important;}
+#academic-home .publications ol.bibliography {border:0!important;margin:0!important;padding-top:0!important;}
+#academic-home .publications ol.bibliography > li {margin:0 0 1.25rem!important;padding:0 0 1.25rem;border-bottom:1px solid var(--home-line);}
+#academic-home .publications ol.bibliography:last-child > li:last-child {border-bottom:0;}
+#academic-home .publications .title {font-weight:500;line-height:1.45;}
+#academic-home .publications .author em {font-weight:700!important;font-style:normal!important;text-decoration:none!important;border-bottom:none!important;}
+#academic-home .publications .title a {color:var(--global-text-color,inherit);text-decoration:none;}
+#academic-home .publications .title a:hover,#academic-home .publications .title a:focus-visible {color:var(--home-accent);text-decoration:underline;}
+#academic-home .featured-article-label {display:flex;align-items:center;gap:.4rem;color:var(--home-gold)!important;font-size:.9rem;font-weight:600;margin:.35rem 0 .5rem;}
+#academic-home .featured-article-label svg {flex-shrink:0;}
+@media(max-width:575.98px) {
+  #academic-home .home-hero {grid-template-columns:1fr;gap:1.5rem;padding-top:.7rem;}
+  #academic-home .home-profile {grid-row:1;max-width:170px;margin:0 auto;}
+  #academic-home .home-intro {grid-row:2;}
+  #academic-home .home-section {padding-top:1.25rem;}
 }
 </style>
 
-I am a PhD candidate at Delft University of Technology (TU Delft), working on structural health monitoring and satellite-based remote sensing for civil infrastructure. My research focuses on integrating Multi-Temporal Interferometric Synthetic Aperture Radar (MT-InSAR), structural modelling, and probabilistic methods to enable large-scale infrastructure monitoring, damage identification, and early warning.
+<div id="academic-home" markdown="0">
+  <section class="home-hero" aria-label="About me">
+    <div class="home-intro">
+      <h1><strong>Hao</strong> Kuai</h1>
+      <p class="home-role">PhD Candidate · TU Delft</p>
+      <p class="home-focus">Structural Health Monitoring &amp; Remote Sensing</p>
+      <p>I am a PhD candidate at Delft University of Technology (TU Delft), working on satellite-based structural health monitoring of civil infrastructure.</p>
+      <p>My research integrates Multi-Temporal Interferometric Synthetic Aperture Radar (MT-InSAR), structural modelling, and probabilistic methods for large-scale infrastructure monitoring, damage identification, and early warning.</p>
+      <div class="home-actions">
+        <a href="{{ '/publications/' | relative_url }}">Publications</a>
+        <a href="mailto:{{ site.data.socials.email | default: 'h.kuai@tudelft.nl' | escape }}">Contact</a>
+      </div>
+    </div>
+    <div class="home-profile">
+      <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Portrait of Hao Kuai" loading="eager" width="240" height="320">
+      <p class="home-location">Delft, The Netherlands</p>
+      {% assign socials = site.data.socials %}
+      <div class="home-socials" aria-label="Academic and social profiles">
+        {% if socials.email and socials.email != '' %}
+          <a href="mailto:{{ socials.email | escape }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+        {% endif %}
+        {% if socials.scholar_userid and socials.scholar_userid != '' and socials.scholar_userid != 'qc6CJjYAAAAJ' %}
+          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid | url_encode }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+        {% endif %}
+        {% if socials.orcid_id and socials.orcid_id != '' %}
+          <a href="https://orcid.org/{{ socials.orcid_id | escape }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
+        {% endif %}
+        {% if socials.research_gate_profile and socials.research_gate_profile != '' %}
+          <a href="https://www.researchgate.net/profile/{{ socials.research_gate_profile | escape }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-researchgate" aria-hidden="true"></i>ResearchGate</a>
+        {% endif %}
+        {% if socials.linkedin_username and socials.linkedin_username != '' %}
+          <a href="https://www.linkedin.com/in/{{ socials.linkedin_username | escape }}/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        {% endif %}
+        {% if socials.github_username and socials.github_username != '' %}
+          <a href="https://github.com/{{ socials.github_username | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  <section class="home-section" aria-labelledby="home-interests">
+    <h2 id="home-interests">Research Interests</h2>
+    <div class="home-tags">
+      <span>Structural Health Monitoring</span>
+      <span>Multi-Temporal InSAR (MT-InSAR)</span>
+      <span>Reliability-Based Early Warning</span>
+      <span>Digital Monitoring of Civil Infrastructure</span>
+    </div>
+  </section>
+  <section class="home-section" aria-labelledby="home-papers">
+    <div class="home-section-head">
+      <h2 id="home-papers">Selected Publications</h2>
+      <a class="home-view-all" href="{{ '/publications/' | relative_url }}">View all publications &rarr;</a>
+    </div>
+    <div class="publications">
+      {% bibliography -q @*[selected=true] --group_by year --group_order descending %}
+    </div>
+  </section>
+</div>
 
-### Research Interests
-
-- Structural Health Monitoring
-- Multi-Temporal InSAR (MT-InSAR)
-- Reliability-based Early Warning
-- Digital Monitoring of Civil Infrastructure
+<script>
+(function () {
+  function initHomePublications() {
+    var home = document.getElementById('academic-home');
+    if (!home) return;
+    home.querySelectorAll('.publications .title').forEach(function (title) {
+      var entry = title.parentElement;
+      var doi = entry.querySelector('.links a[href^="https://doi.org/"], .links a[href^="https://dx.doi.org/"]');
+      if (!doi || title.querySelector('a')) return;
+      var link = document.createElement('a');
+      link.href = doi.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      while (title.firstChild) link.appendChild(title.firstChild);
+      title.appendChild(link);
+    });
+    home.querySelectorAll('.publications .links a.award').forEach(function (button) {
+      if (button.textContent.trim().toLowerCase() !== 'featured article') return;
+      var links = button.closest('.links');
+      var label = document.createElement('div');
+      label.className = 'featured-article-label';
+      label.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 12.7 6 22l6-3 6 3-2.2-9.3"/></svg><span>Featured Article</span>';
+      links.parentNode.insertBefore(label, links);
+      button.remove();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHomePublications);
+  else initHomePublications();
+})();
+</script>
