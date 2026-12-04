@@ -10,7 +10,7 @@ nav_order: 2
 <style>
 /* All changes are scoped to this page. */
 #publication-page {
-  --pub-accent: #176b91;
+  --pub-accent: var(--global-theme-color, #b509ac);
   --pub-muted: #72777c;
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
@@ -19,7 +19,6 @@ nav_order: 2
   margin-top: 1.5rem;
 }
 html[data-theme="dark"] #publication-page {
-  --pub-accent: #8bc6eb;
   --pub-muted: #abb2ba;
 }
 #publication-page .pub-sidebar {
