@@ -7,6 +7,15 @@ nav: true
 nav_order: 2
 ---
 
+.publications ol.bibliography > li.clickable-paper {
+  cursor: pointer;
+}
+
+.publications ol.bibliography > li:hover .title {
+  color: var(--global-theme-color);
+  transition: color 0.25s ease;
+}
+
 <style>
 
 /* Publication cards */
@@ -270,3 +279,49 @@ html[data-theme="dark"] #publication-page .featured-article-label { color: #e6b9
   }
 })();
 </script>
+
+
+<script>
+function enablePublicationCards() {
+  document.querySelectorAll(
+    '.publications ol.bibliography > li'
+  ).forEach(function(card) {
+
+    const doiLink = card.querySelector(
+      'a[href*="doi.org/"]'
+    );
+
+    if (!doiLink) return;
+
+    card.classList.add('clickable-paper');
+
+    card.addEventListener('click', function(event) {
+
+      // Preserve existing buttons and links
+      if (event.target.closest(
+        'a, button, input, select, textarea, .abstract, .bibtex, .award'
+      )) return;
+
+      // Allow visitors to select and copy text
+      if (window.getSelection().toString().trim()) return;
+
+      // Open the publication website
+      window.open(
+        doiLink.href,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener(
+    'DOMContentLoaded',
+    enablePublicationCards
+  );
+} else {
+  enablePublicationCards();
+}
+</script>
+
