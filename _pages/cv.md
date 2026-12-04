@@ -145,6 +145,7 @@ html[data-theme="dark"] .hkuai-cv {
       <a href="#education">Education</a>
       <a href="#research-experience">Research Experience</a>
       <a href="#honours">Honours &amp; Recognition</a>
+      <a href="#memberships">Professional Memberships</a>
       <a href="#skills">Technical Skills</a>
     </nav>
     <div class="cv-main">
@@ -212,7 +213,13 @@ html[data-theme="dark"] .hkuai-cv {
           <p><a href="https://doi.org/10.1016/j.engstruct.2026.122103" target="_blank" rel="noopener">Identification of Mechanism-Specific Persistent Scatterers for Enhancing MT-InSAR in Structural Health Monitoring Applications</a></p>
         </div>
       </section>
-      <!-- Add Professional Memberships here after confirming membership details. -->
+      <section id="memberships" class="cv-section">
+        <h2>Professional Memberships</h2>
+        <div class="cv-entry">
+          <h3>International Association for Life-Cycle Civil Engineering (IALCCE)</h3>
+          <p class="cv-degree">Member</p>
+        </div>
+      </section>
       <section id="skills" class="cv-section">
         <h2>Technical Skills</h2>
         <div class="cv-skills"><span>Python</span><span>MT-InSAR</span><span>SARPROZ</span><span>DIANA FEA</span><span>Numerical modelling</span><span>Machine learning</span><span>Spatial data analysis</span></div>
