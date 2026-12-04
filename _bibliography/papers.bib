@@ -14,7 +14,6 @@
   urldate = {2026-12-04},
   abstract = {The implementation of effective and sustainable Structural Health Monitoring (SHM) systems for the evaluation of infrastructure conditions is critical to address the deterioration and damage experienced by structures worldwide. Given the vast number of structures involved, resorting to traditional in-situ visual inspections and data gathering methods is becoming increasingly unfeasible. Multi-Temporal Interferometric Synthetic Aperture Radar (MT-InSAR) has recently gained attention as a viable solution for long-term SHM. This remote sensing technique combines multiple satellite radar images to measure changes in the Earth’s surface over time. Unlike conventional techniques, MT-InSAR does not require in-situ installations and offers extensive coverage, enabling observations across diverse location and structures. However, the applicability of MT-InSAR monitoring depends on the relatively unpredictable distribution and location of permanent scatterers (PSs), which are influenced by surface characteristics and vegetation changes. Evaluating the reliability and capacity of MT-InSAR is therefore crucial to enhance its effectiveness in assessing the location and extent of structural damage. In this study, we present an effective approach to determine the optimal number and position of PSs for detecting different structural damage mechanisms. The approach is exemplified through a case study of a quay wall in Amsterdam, with data inputs simulated using the Finite Element Method. The proposed method has the potential to evaluate the feasibility of MT-InSAR for a broader range of scenarios, enabling to detect specific structural conditions.},
   abbr = {EWSHM},
-  html = {https://www.ndt.net/search/docs.php3?id=29753},
   bibtex_show = {true},
   selected = {false}
 }
@@ -35,7 +34,6 @@
   urldate = {2026-12-04},
   abstract = {Thousands of bridges worldwide face growing risks due to aging materials, increased traffic loads, and climate change-induced weather extremes. Managing these assets is financially demanding, necessitating prioritisation strategies for interventions. Consequently, innovative approaches are urgently required to evaluate the structural conditions of these bridges continuously and regularly. Recent advancements in space-borne Interferometric Synthetic Aperture Radar (InSAR) technology offer cost-effective remote monitoring capabilities, ensuring extensive coverage and high spatial resolution. Multi Temporal (MT) InSAR techniques enable the reconstruction of millimetre-scale deformation measurements for a large number of assets, opening opportunities for long-term regional-scale monitoring of bridge deformations. However, a major challenge in utilising MT-InSAR-based displacement data operationally is that MT-InSAR analysis reconstructs only the projection of displacements along the satellite Line of Sight (LOS) direction. Due to the typical availability of only two satellite viewing geometries, in most cases the three-dimensional displacement field cannot be fully reconstructed. Consequently, without accounting for the anticipated motion of a given structure and its alignment with respect to the satellite flight path, the actual asset movement is likely to be underestimated, leading to erroneous interpretation. In this paper, we propose a method using the bridge typologies and their associated likely failure mechanisms to derive assumptions regarding expected displacement directions. Then, the information on bridge alignments with respect to the satellite flight direction is used to assess the MT-InSAR sensitivity to the expected displacement directions and define ad-hoc damage indicators. We tested the proposed method on urban bridges in Amsterdam, the Netherlands, using deformation measurements derived from TerraSAR-X data spanning 2011 to 2020. Findings have potential to enhance current procedures for the structural evaluation of bridges.},
   abbr = {EWSHM},
-  html = {https://www.ndt.net/search/docs.php3?id=29731},
   bibtex_show = {true},
   selected = {false}
 }
@@ -55,7 +53,7 @@
   abstract = {In structural engineering, offshore structures are undoubtedly among the most exposed to the effects of harsh environmental conditions. The external conditions of these semi-immersed systems involve complex combinations of wave and wind loads. The operating conditions are also unique because oil production platforms are subjected to repeated loading and unloading cycles of the extracted material, which continuously alter their mass. These characteristics make the definition of a structural health monitoring (SHM) protocol highly challenging but necessary to avoid environmental disasters. In this regard, this study discusses an SHM method that can be applied to offshore structures under realistic wave and wind loads. This approach combines anomaly detection, frequency domain decomposition, and a cointegration strategy. Two machine learning regression algorithms were tested to define a cointegration relationship: the support vector machine and the relevance vector machine. The effectiveness of the overall method was evaluated on time-domain signals generated from a finite-element model of a fixed steel platform, on which the Davenport and JONSWAP spectra were used to simulate wind and wave forces. The results show that this damage detection strategy is effective in supervising the health conditions in the analyzed scenario.},
   keywords = {Damage detection,Frequency domain decomposition (FDD),Offshore platform,Output-only monitoring,Relevance vector machine (RVM) regression,Structural health monitoring (SHM)},
   abbr = {Ocean Eng.},
-  html = {https://www.sciencedirect.com/science/article/pii/S0029801824010291},
+  preview = {ocean-engineering_2024.jpg},
   bibtex_show = {true},
   selected = {true}
 }
@@ -75,7 +73,9 @@
   abstract = {Growing incidents of structural damage and failures underscore the urgent need for more advanced Structural Health Monitoring (SHM) solutions. While Multi-Temporal Interferometric Synthetic Aperture Radar (MT-InSAR) has revolutionised SHM by enabling automated, long-term, and large-scale displacement monitoring of structures using Persistent Scatterers (PSs), its applicability is often constrained by the unpredictable spatial distribution of PSs. Conventional suitability assessments that rely primarily on PS density fail to account for the underlying structural behaviours, limiting their reliability. This paper introduces a novel structural-based inverse approach that uniquely integrates MT-InSAR characteristics with structural response modelling to overcome these limitations. Unlike existing approaches, the method explicitly evaluates whether observed surface displacements adequately represent a target damage mechanism by comparing outputs from a pseudo sensor with those from a virtual MT-InSAR sensor. If this condition is satisfied, it then determines the minimum required number and optimal spatial arrangement of ideal PSs using modified pivoted QR factorisation, where satellite-induced positional uncertainties are rigorously modelled through Radial Basis Function kernels. The proposed method was validated on a quay wall in Amsterdam using Finite Element Method (FEM) simulations of three distinct damage mechanisms. Results demonstrate its unique capability to quantitatively assess displacement representativeness and to pinpoint ideal PSs for robust monitoring. Leveraging these insights, the method was further applied to evaluate MT-InSAR monitoring feasibility across Amsterdam’s historic centre, successfully identifying quay wall segments amenable to reliable observation. This work represents a significant advancement in MT-InSAR-based SHM, providing a more targeted and structurally informed approach for real-world infrastructure monitoring.},
   keywords = {Infrastructure,Persistent scatterers,Remote sensing,Structural Health Monitoring,Surface deformation reconstruction error,Uncertainty quantification},
   abbr = {Eng. Struct.},
-  html = {https://www.sciencedirect.com/science/article/pii/S0141029626000155},
+  preview = {engineering-structures_2026.jpg},
+  award = {Selected as a Featured Article in Engineering Structures.},
+  award_name = {Featured Article},
   bibtex_show = {true},
   selected = {true}
 }
@@ -95,7 +95,7 @@
   abstract = {Interferometric Synthetic Aperture Radar (InSAR) offers a low-cost, wide-area solution for near continuous infrastructure monitoring. However, translating InSAR observations into automated anomaly warnings remains challenging because displacements are relative, affected by uncertainty, and acquired along line of sight (LOS). This paper introduces a probabilistic warning framework that accounts for these factors. LOS displacements are modelled through a Gaussian distribution. A limit state function is defined to describe the displacement exceedance, and the time-dependent probability of exceedance is evaluated. Instead of a fixed threshold, warnings are identified through abrupt increases in exceedance probability. The framework is tested using three case studies of quay walls in Amsterdam, The Netherlands, providing timely anomaly warnings and issued no warnings for the non-collapse case. Results demonstrate the potential of a probabilistic interpretation of InSAR time series for deformation anomaly warning.},
   keywords = {Deformation anomaly warning,Infrastructure failure,InSAR,Quay walls,Uncertainty quantification},
   abbr = {Autom. Constr.},
-  html = {https://www.sciencedirect.com/science/article/pii/S0926580526006370},
+  preview = {automation-in-construction_2027.png},
   bibtex_show = {true},
   selected = {true}
 }
@@ -114,7 +114,6 @@
   urldate = {2026-12-04},
   langid = {english},
   abbr = {EGU},
-  html = {https://meetingorganizer.copernicus.org/EGU26/EGU26-18183.html},
   bibtex_show = {true},
   selected = {false}
 }
@@ -138,7 +137,6 @@
   langid = {english},
   keywords = {Environmental impact,Geography},
   abbr = {Commun. Earth Environ.},
-  html = {https://www.nature.com/articles/s43247-024-01284-z},
   bibtex_show = {true},
   selected = {false}
 }
