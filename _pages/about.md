@@ -7,20 +7,19 @@ description: Structural health monitoring and satellite-based remote sensing for
 
 <style>
 #academic-home {
-  --home-accent: #176b91;
-  --home-muted: #637181;
-  --home-line: #e2e8ee;
-  --home-soft: #edf3f7;
+  --home-accent: var(--global-theme-color, #b509ac);
+  --home-muted: var(--global-text-color-light, #707070);
+  --home-line: var(--global-divider-color, #e5e5e5);
+  --home-soft: #f9edf8;
+  --home-soft: color-mix(in srgb, var(--home-accent) 9%, var(--global-bg-color, #fff));
   --home-gold: #9c6915;
   color: var(--global-text-color, inherit);
   max-width: 1080px;
   margin: 0 auto;
 }
 html[data-theme="dark"] #academic-home {
-  --home-accent: #89c6e8;
-  --home-muted: #b0bbc8;
-  --home-line: #3b4651;
-  --home-soft: #243543;
+  --home-soft: #342733;
+  --home-soft: color-mix(in srgb, var(--home-accent) 13%, var(--global-bg-color, #1c1c1d));
   --home-gold: #e6b95e;
 }
 #academic-home .home-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:clamp(1.5rem,5vw,3.8rem);align-items:start;padding:1.6rem 0 2.2rem;}
@@ -31,8 +30,7 @@ html[data-theme="dark"] #academic-home {
 #academic-home .home-intro p {line-height:1.7;margin-bottom:.8rem;}
 #academic-home .home-actions {display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem;}
 #academic-home .home-actions a {font-size:.88rem;font-weight:600;border:1px solid var(--home-accent);border-radius:5px;padding:.45rem .8rem;color:var(--home-accent);text-decoration:none;}
-#academic-home .home-actions a:first-child {background:var(--home-accent);color:#fff;}
-html[data-theme="dark"] #academic-home .home-actions a:first-child {color:#172331;}
+#academic-home .home-actions a:first-child {background:var(--home-accent);color:var(--global-hover-text-color, #fff);}
 #academic-home .home-actions a:hover {opacity:.78;}
 #academic-home .home-profile {text-align:center;min-width:0;}
 #academic-home .home-profile img {display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,.10);}
