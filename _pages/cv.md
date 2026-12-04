@@ -224,7 +224,7 @@ html[data-theme="dark"] .hkuai-cv {
       </section>
       <section id="skills" class="cv-section">
         <h2>Technical Skills</h2>
-        <div class="cv-skills"><span>Python</span><span>MT-InSAR</span><span>SARPROZ</span><span>DIANA FEA</span><span>Numerical modelling</span><span>Machine learning</span><span>Spatial data analysis</span></div>
+        <div class="cv-skills"><span>Python</span><span>Matlab</span><span>MT-InSAR</span><span>SARPROZ</span><span>DIANA FEA</span><span>ANSYS</span><span>Numerical modelling</span><span>Machine learning</span></div>
       </section>
       <!-- Add verified teaching, supervision, presentations and academic services as appropriate. -->
     </div>
