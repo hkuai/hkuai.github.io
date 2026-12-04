@@ -8,6 +8,66 @@ nav_order: 2
 ---
 
 <style>
+
+/* Publication cards */
+.publications ol.bibliography > li {
+  background: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color, #e5e5e5);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease,
+              border-color 0.25s ease,
+              background-color 0.25s ease;
+}
+
+/* Hover effect */
+@media (hover: hover) {
+  .publications ol.bibliography > li:hover {
+    transform: translateY(-4px);
+    border-color: var(--global-theme-color);
+    box-shadow: 0 8px 24px color-mix(
+      in srgb,
+      var(--global-theme-color) 12%,
+      transparent
+    );
+    background: color-mix(
+      in srgb,
+      var(--global-theme-color) 2%,
+      var(--global-bg-color)
+    );
+  }
+}
+
+/* Publication title */
+.publications .title {
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Preview image */
+.publications .preview {
+  border-radius: 6px;
+}
+
+/* Mobile adaptation */
+@media (max-width: 576px) {
+  .publications ol.bibliography > li {
+    padding: 15px;
+    margin-bottom: 18px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .publications ol.bibliography > li {
+    transition: none;
+    transform: none !important;
+  }
+}
+
 /* All changes are scoped to this page. */
 #publication-page {
   --pub-accent: var(--global-theme-color, #b509ac);
