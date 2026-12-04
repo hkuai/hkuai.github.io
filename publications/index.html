@@ -5,45 +5,122 @@
 </style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://hkuai.github.io/publications/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
     initTheme();
   </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Hao</span> Kuai </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item active"> <a class="nav-link" href="/publications/">publications <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/teaching/">teaching </a> </li> <li class="nav-item "> <a class="nav-link" href="/people/">people </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">submenus </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/books/">bookshelf</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/blog/">blog</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">publications</h1> <p class="post-description">Journal articles, conference papers and conference abstracts.</p> </header> <article> <style>
-.publications .publication-section {
-  font-size: 1.65rem;
-  font-weight: 500;
-  margin-top: 2rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--global-divider-color, #ccc);
+/* All changes are scoped to this page. */
+#publication-page {
+  --pub-accent: #176b91;
+  --pub-muted: #72777c;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1.5rem;
 }
-.publications .author em {
+html[data-theme="dark"] #publication-page {
+  --pub-accent: #8bc6eb;
+  --pub-muted: #abb2ba;
+}
+#publication-page .pub-sidebar {
+  position: sticky;
+  top: 90px;
+  align-self: start;
+  min-width: 0;
+}
+#publication-page .pub-nav-label {
+  color: var(--pub-muted);
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  margin: 0 0 .75rem .75rem;
+}
+#publication-page .pub-sidebar a {
+  display: block;
+  padding: .5rem .75rem;
+  margin: .15rem 0;
+  border-left: 3px solid transparent;
+  color: var(--pub-muted);
+  font-size: .9rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+#publication-page .pub-sidebar a:hover,
+#publication-page .pub-sidebar a:focus-visible,
+#publication-page .pub-sidebar a.is-active {
+  color: var(--pub-accent);
+  border-left-color: var(--pub-accent);
+}
+#publication-page .pub-sidebar a.is-active { font-weight: 600; }
+#publication-page .pub-content { min-width: 0; }
+#publication-page .publications { margin-top: 0 !important; }
+#publication-page .publication-section {
+  scroll-margin-top: 95px;
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  margin: 3rem 0 1rem;
+  padding: 0;
+  border: 0 !important;
+}
+#publication-page .publication-section:first-child { margin-top: 0; }
+/* al-folio/Jekyll Scholar's generated year headings */
+#publication-page .publications h2.bibliography,
+#publication-page .publications h2.year,
+#publication-page .publications h3.bibliography {
+  color: var(--pub-muted) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  margin: 1.25rem 0 .75rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+#publication-page .publications ol.bibliography {
+  border: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+}
+#publication-page .publications ol.bibliography > li { margin-bottom: 1.65rem; }
+#publication-page .publications .title { font-weight: 500; line-height: 1.45; }
+#publication-page .publications .author em {
   font-weight: 700 !important;
   font-style: normal !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
-.publications .title a {
+#publication-page .publications .title a {
   color: var(--global-text-color, inherit);
   text-decoration: none;
 }
-.publications .title a:hover,
-.publications .title a:focus-visible {
-  color: var(--global-theme-color, #235b89);
+#publication-page .publications .title a:hover,
+#publication-page .publications .title a:focus-visible {
+  color: var(--pub-accent);
   text-decoration: underline;
 }
-.publications .featured-article-label {
+#publication-page .featured-article-label {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #a87516;
+  gap: .4rem;
+  color: #a87516 !important;
   font-weight: 600;
-  font-size: 0.9rem;
-  margin: 0.35rem 0 0.5rem;
+  font-size: .9rem;
+  margin: .35rem 0 .5rem;
 }
-html[data-theme="dark"] .publications .featured-article-label {
-  color: #e6b95e;
+html[data-theme="dark"] #publication-page .featured-article-label { color: #e6b95e !important; }
+#publication-page .featured-article-label svg { flex-shrink: 0; }
+@media (max-width: 767.98px) {
+  #publication-page { display: block; margin-top: 1rem; }
+  #publication-page .pub-sidebar { position: static; margin-bottom: 1.5rem; }
+  #publication-page .pub-nav-label { margin-left: 0; }
+  #publication-page .pub-nav-links { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+  #publication-page .pub-sidebar a { padding: .4rem .5rem; border-left: 0; border-bottom: 2px solid transparent; }
+  #publication-page .pub-sidebar a:hover,
+  #publication-page .pub-sidebar a:focus-visible,
+  #publication-page .pub-sidebar a.is-active { border-bottom-color: var(--pub-accent); }
+  #publication-page .publication-section { font-size: 1.45rem; }
 }
-.publications .featured-article-label svg {
-  flex-shrink: 0;
-}
-</style> <script src="/assets/js/bibsearch.js?v=1bc438ca9037884cc579601c09afd847" type="module"></script> <p><input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter"></p> <div class="publications"> <h2 class="publication-section">Journal Articles</h2> <h2 class="bibliography">2027</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">Autom. Constr.</abbr> <figure> <picture> <img src="/assets/img/publication_preview/automation-in-construction_2027.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="automation-in-construction_2027.png" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="kuai2027probabilistic" class="col-sm-8"> <div class="title">Probabilistic Framework for Infrastructure Deformation Anomaly Warning Using InSAR Observations</div> <div class="author"> <em>Hao Kuai</em>, Na Hao, Pantelis Karamitopoulos, Alice Cicirello, and Giorgia Giardina </div> <div class="periodical"> <em>Automation in Construction</em>, Jan 2027 </div> <div class="periodical"> </div> <div class="links"> <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a> <a href="https://doi.org/10.1016/j.autcon.2026.107396" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="abstract hidden"> <p>Interferometric Synthetic Aperture Radar (InSAR) offers a low-cost, wide-area solution for near continuous infrastructure monitoring. However, translating InSAR observations into automated anomaly warnings remains challenging because displacements are relative, affected by uncertainty, and acquired along line of sight (LOS). This paper introduces a probabilistic warning framework that accounts for these factors. LOS displacements are modelled through a Gaussian distribution. A limit state function is defined to describe the displacement exceedance, and the time-dependent probability of exceedance is evaluated. Instead of a fixed threshold, warnings are identified through abrupt increases in exceedance probability. The framework is tested using three case studies of quay walls in Amsterdam, The Netherlands, providing timely anomaly warnings and issued no warnings for the non-collapse case. Results demonstrate the potential of a probabilistic interpretation of InSAR time series for deformation anomaly warning.</p> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">kuai2027probabilistic</span><span class="p">,</span>
+</style> <script src="/assets/js/bibsearch.js?v=1bc438ca9037884cc579601c09afd847" type="module"></script> <p><input type="text" id="bibsearch" spellcheck="false" autocomplete="off" class="search bibsearch-form-input" placeholder="Type to filter"></p> <div id="publication-page"> <nav class="pub-sidebar" aria-label="Publication categories"> <div class="pub-nav-label">CONTENTS</div> <div class="pub-nav-links"> <a href="#journal-articles" class="is-active" aria-current="location">Journal Articles</a> <a href="#conference-papers">Conference Papers</a> <a href="#conference-abstracts">Conference Abstracts</a> </div> </nav> <div class="pub-content"> <div class="publications"> <h2 id="journal-articles" class="publication-section">Journal Articles</h2> <h2 class="bibliography">2027</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">Autom. Constr.</abbr> <figure> <picture> <img src="/assets/img/publication_preview/automation-in-construction_2027.png" class="preview z-depth-1 rounded" width="100%" height="auto" alt="automation-in-construction_2027.png" data-zoomable="" loading="eager" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> </div> <div id="kuai2027probabilistic" class="col-sm-8"> <div class="title">Probabilistic Framework for Infrastructure Deformation Anomaly Warning Using InSAR Observations</div> <div class="author"> <em>Hao Kuai</em>, Na Hao, Pantelis Karamitopoulos, Alice Cicirello, and Giorgia Giardina </div> <div class="periodical"> <em>Automation in Construction</em>, Jan 2027 </div> <div class="periodical"> </div> <div class="links"> <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a> <a href="https://doi.org/10.1016/j.autcon.2026.107396" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="abstract hidden"> <p>Interferometric Synthetic Aperture Radar (InSAR) offers a low-cost, wide-area solution for near continuous infrastructure monitoring. However, translating InSAR observations into automated anomaly warnings remains challenging because displacements are relative, affected by uncertainty, and acquired along line of sight (LOS). This paper introduces a probabilistic warning framework that accounts for these factors. LOS displacements are modelled through a Gaussian distribution. A limit state function is defined to describe the displacement exceedance, and the time-dependent probability of exceedance is evaluated. Instead of a fixed threshold, warnings are identified through abrupt increases in exceedance probability. The framework is tested using three case studies of quay walls in Amsterdam, The Netherlands, providing timely anomaly warnings and issued no warnings for the non-collapse case. Results demonstrate the potential of a probabilistic interpretation of InSAR time series for deformation anomaly warning.</p> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@article</span><span class="p">{</span><span class="nl">kuai2027probabilistic</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{Probabilistic Framework for Infrastructure Deformation Anomaly Warning Using {{InSAR}} Observations}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Kuai, Hao and Hao, Na and Karamitopoulos, Pantelis and Cicirello, Alice and Giardina, Giorgia}</span><span class="p">,</span>
   <span class="na">year</span> <span class="p">=</span> <span class="s">{2027}</span><span class="p">,</span>
@@ -99,7 +176,7 @@ html[data-theme="dark"] .publications .featured-article-label {
   <span class="na">copyright</span> <span class="p">=</span> <span class="s">{2024 The Author(s)}</span><span class="p">,</span>
   <span class="na">langid</span> <span class="p">=</span> <span class="s">{english}</span><span class="p">,</span>
   <span class="na">keywords</span> <span class="p">=</span> <span class="s">{Environmental impact,Geography}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> <h2 class="publication-section">Conference Papers</h2> <h2 class="bibliography">2024</h2> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">EWSHM</abbr> </div> <div id="kuai2024optimisation" class="col-sm-8"> <div class="title">MT-InSAR Optimisation for Structural Health Monitoring</div> <div class="author"> <em>Hao Kuai</em>, Valentina Macchiarulo, Satyadhrik Sharma, Pantelis Karamitopoulos, Francesco Messali, and Giorgia Giardina </div> <div class="periodical"> <em>In 11th European Workshop on Structural Health Monitoring (EWSHM 2024)</em>, Jul 2024 </div> <div class="periodical"> Published in e-Journal of Nondestructive Testing </div> <div class="links"> <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a> <a href="https://doi.org/10.58286/29753" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="abstract hidden"> <p>The implementation of effective and sustainable Structural Health Monitoring (SHM) systems for the evaluation of infrastructure conditions is critical to address the deterioration and damage experienced by structures worldwide. Given the vast number of structures involved, resorting to traditional in-situ visual inspections and data gathering methods is becoming increasingly unfeasible. Multi-Temporal Interferometric Synthetic Aperture Radar (MT-InSAR) has recently gained attention as a viable solution for long-term SHM. This remote sensing technique combines multiple satellite radar images to measure changes in the Earth’s surface over time. Unlike conventional techniques, MT-InSAR does not require in-situ installations and offers extensive coverage, enabling observations across diverse location and structures. However, the applicability of MT-InSAR monitoring depends on the relatively unpredictable distribution and location of permanent scatterers (PSs), which are influenced by surface characteristics and vegetation changes. Evaluating the reliability and capacity of MT-InSAR is therefore crucial to enhance its effectiveness in assessing the location and extent of structural damage. In this study, we present an effective approach to determine the optimal number and position of PSs for detecting different structural damage mechanisms. The approach is exemplified through a case study of a quay wall in Amsterdam, with data inputs simulated using the Finite Element Method. The proposed method has the potential to evaluate the feasibility of MT-InSAR for a broader range of scenarios, enabling to detect specific structural conditions.</p> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">kuai2024optimisation</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> <h2 id="conference-papers" class="publication-section">Conference Papers</h2> <h2 class="bibliography">2024</h2> <ol class="bibliography"> <li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">EWSHM</abbr> </div> <div id="kuai2024optimisation" class="col-sm-8"> <div class="title">MT-InSAR Optimisation for Structural Health Monitoring</div> <div class="author"> <em>Hao Kuai</em>, Valentina Macchiarulo, Satyadhrik Sharma, Pantelis Karamitopoulos, Francesco Messali, and Giorgia Giardina </div> <div class="periodical"> <em>In 11th European Workshop on Structural Health Monitoring (EWSHM 2024)</em>, Jul 2024 </div> <div class="periodical"> Published in e-Journal of Nondestructive Testing </div> <div class="links"> <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a> <a href="https://doi.org/10.58286/29753" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="abstract hidden"> <p>The implementation of effective and sustainable Structural Health Monitoring (SHM) systems for the evaluation of infrastructure conditions is critical to address the deterioration and damage experienced by structures worldwide. Given the vast number of structures involved, resorting to traditional in-situ visual inspections and data gathering methods is becoming increasingly unfeasible. Multi-Temporal Interferometric Synthetic Aperture Radar (MT-InSAR) has recently gained attention as a viable solution for long-term SHM. This remote sensing technique combines multiple satellite radar images to measure changes in the Earth’s surface over time. Unlike conventional techniques, MT-InSAR does not require in-situ installations and offers extensive coverage, enabling observations across diverse location and structures. However, the applicability of MT-InSAR monitoring depends on the relatively unpredictable distribution and location of permanent scatterers (PSs), which are influenced by surface characteristics and vegetation changes. Evaluating the reliability and capacity of MT-InSAR is therefore crucial to enhance its effectiveness in assessing the location and extent of structural damage. In this study, we present an effective approach to determine the optimal number and position of PSs for detecting different structural damage mechanisms. The approach is exemplified through a case study of a quay wall in Amsterdam, with data inputs simulated using the Finite Element Method. The proposed method has the potential to evaluate the feasibility of MT-InSAR for a broader range of scenarios, enabling to detect specific structural conditions.</p> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@inproceedings</span><span class="p">{</span><span class="nl">kuai2024optimisation</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{{{MT-InSAR Optimisation}} for {{Structural Health Monitoring}}}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Kuai, Hao and Macchiarulo, Valentina and Sharma, Satyadhrik and Karamitopoulos, Pantelis and Messali, Francesco and Giardina, Giorgia}</span><span class="p">,</span>
   <span class="na">year</span> <span class="p">=</span> <span class="s">{2024}</span><span class="p">,</span>
@@ -127,7 +204,7 @@ html[data-theme="dark"] .publications .featured-article-label {
   <span class="na">doi</span> <span class="p">=</span> <span class="s">{10.58286/29731}</span><span class="p">,</span>
   <span class="na">url</span> <span class="p">=</span> <span class="s">{https://www.ndt.net/search/docs.php3?id=29731}</span><span class="p">,</span>
   <span class="na">urldate</span> <span class="p">=</span> <span class="s">{2026-12-04}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> <h2 class="publication-section">Conference Abstracts</h2> <h2 class="bibliography">2026</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">EGU</abbr> </div> <div id="sahin2026safebridge" class="col-sm-8"> <div class="title">SafeBridge: Open-Source Software to Translate InSAR Time Series into Actionable Damage Indicators for Infrastructure Monitoring</div> <div class="author"> Murat Şahin, Valentina Macchiarulo, <em>Hao Kuai</em>, Pantelis Karamitopoulos, and Giorgia Giardina </div> <div class="periodical"> Mar 2026 </div> <div class="periodical"> Conference abstract, EGU General Assembly 2026 </div> <div class="links"> <a href="https://doi.org/10.5194/egusphere-egu26-18183" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@techreport</span><span class="p">{</span><span class="nl">sahin2026safebridge</span><span class="p">,</span>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li> </ol> <h2 id="conference-abstracts" class="publication-section">Conference Abstracts</h2> <h2 class="bibliography">2026</h2> <ol class="bibliography"><li> <div class="row"> <div class="col col-sm-2 abbr"> <abbr class="badge rounded w-100">EGU</abbr> </div> <div id="sahin2026safebridge" class="col-sm-8"> <div class="title">SafeBridge: Open-Source Software to Translate InSAR Time Series into Actionable Damage Indicators for Infrastructure Monitoring</div> <div class="author"> Murat Şahin, Valentina Macchiarulo, <em>Hao Kuai</em>, Pantelis Karamitopoulos, and Giorgia Giardina </div> <div class="periodical"> Mar 2026 </div> <div class="periodical"> Conference abstract, EGU General Assembly 2026 </div> <div class="links"> <a href="https://doi.org/10.5194/egusphere-egu26-18183" class="btn btn-sm z-depth-0" role="button" rel="external nofollow noopener" target="_blank">DOI</a> <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a> </div> <div class="bibtex hidden"> <figure class="highlight"><pre><code class="language-bibtex" data-lang="bibtex"><span class="nc">@techreport</span><span class="p">{</span><span class="nl">sahin2026safebridge</span><span class="p">,</span>
   <span class="na">title</span> <span class="p">=</span> <span class="s">{{{SafeBridge}}: Open-Source Software to Translate {{InSAR}} Time Series into Actionable Damage Indicators for Infrastructure Monitoring}</span><span class="p">,</span>
   <span class="na">shorttitle</span> <span class="p">=</span> <span class="s">{{{SafeBridge}}}</span><span class="p">,</span>
   <span class="na">author</span> <span class="p">=</span> <span class="s">{Şahin, Murat and Macchiarulo, Valentina and Kuai, Hao and Karamitopoulos, Pantelis and Giardina, Giorgia}</span><span class="p">,</span>
@@ -140,7 +217,7 @@ html[data-theme="dark"] .publications .featured-article-label {
   <span class="na">url</span> <span class="p">=</span> <span class="s">{https://meetingorganizer.copernicus.org/EGU26/EGU26-18183.html}</span><span class="p">,</span>
   <span class="na">urldate</span> <span class="p">=</span> <span class="s">{2026-12-04}</span><span class="p">,</span>
   <span class="na">langid</span> <span class="p">=</span> <span class="s">{english}</span><span class="p">,</span>
-<span class="p">}</span></code></pre></figure> </div> </div> </div> </li></ol> </div> <script>
+<span class="p">}</span></code></pre></figure> </div> </div> </div> </li></ol> </div> </div> </div> <script>
 (function () {
   function showFeaturedArticles() {
     document.querySelectorAll('.publications .links a.award').forEach(function (button) {
@@ -153,11 +230,33 @@ html[data-theme="dark"] .publications .featured-article-label {
       button.remove();
     });
   }
+  function setupPublicationNavigation() {
+    var links = Array.from(document.querySelectorAll('#publication-page .pub-sidebar a'));
+    var headings = links.map(function (link) { return document.getElementById(link.hash.slice(1)); });
+    if (!links.length || headings.some(function (heading) { return !heading; })) return;
+    function updateActive() {
+      var active = 0;
+      headings.forEach(function (heading, i) {
+        if (heading.getBoundingClientRect().top <= 115) active = i;
+      });
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = headings.length - 1;
+      links.forEach(function (link, i) {
+        link.classList.toggle('is-active', i === active);
+        if (i === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    window.addEventListener('hashchange', updateActive);
+    updateActive();
+  }
   function linkPublicationTitles() {
+    setupPublicationNavigation();
     showFeaturedArticles();
     document.querySelectorAll('.publications .title').forEach(function (title) {
       var entry = title.parentElement;
-      var doi = entry.querySelector('.links a[href^="https://doi.org/"]');
+      var doi = entry.querySelector('.links a[href^="https://doi.org/"], .links a[href^="https://dx.doi.org/"]');
       if (!doi || title.querySelector('a')) return;
       var link = document.createElement('a');
       link.href = doi.href;
