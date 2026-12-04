@@ -52,16 +52,42 @@ description: Academic background, research experience and professional activitie
     <div class="cv-main">
       <section id="education" class="cv-section">
         <h2>Education</h2>
+        
         <div class="cv-entry">
-          <h3>Delft University of Technology (TU Delft)</h3>
-          <p>Doctoral research</p>
+          <div class="cv-entry-header">
+            <h3>Delft University of Technology (TU Delft)</h3>
+            <span class="cv-date">2023 – Present</span>
+          </div>
+          <p>PhD Candidate</p>
           <p class="cv-meta">Structural health monitoring, satellite remote sensing and structural modelling</p>
         </div>
+        
         <div class="cv-entry">
-          <h3>Politecnico di Milano &amp; Politecnico di Torino</h3>
+          <div class="cv-entry-header">
+            <h3>Politecnico di Milano</h3>
+            <span class="cv-date">2019 – 2022</span>
+          </div>
           <p>Master's degree</p>
           <p>Final grade: <strong>110/110 cum laude</strong></p>
         </div>
+        
+        <div class="cv-entry">
+          <div class="cv-entry-header">
+            <h3>Politecnico di Torino</h3>
+            <span class="cv-date">2019 – 2022</span>
+          </div>
+          <p>Master's degree</p>
+          <p>Final grade: <strong>110/110 cum laude</strong></p>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-header">
+            <h3>Alta Scuola Politecnica</h3>
+            <span class="cv-date">2020 – 2022</span>
+          </div>
+          <p>Honor program</p>
+        </div>
+    
         <!-- Add verified degree titles, dates, and undergraduate education here. -->
       </section>
       <section id="research-experience" class="cv-section">
