@@ -8,6 +8,41 @@ nav_order: 2
 ---
 
 <style>
+/* Shared HK palette: light blue / dark purple.
+   Keep this block identical on About, Publications and CV. */
+html:root {
+  --hk-bg: #ffffff;
+  --hk-accent: #176b91;
+  --hk-hover: #104e70;
+  --hk-soft: #eaf3f8;
+  --hk-text: #222222;
+  --hk-muted: #64748b;
+  --hk-line: #e2e8f0;
+  --hk-on-accent: #ffffff;
+  --hk-gold: #9c6915;
+}
+html[data-theme="dark"] {
+  --hk-bg: #1c1c1d;
+  --hk-accent: #d28af0;
+  --hk-hover: #e5b6ff;
+  --hk-soft: #382641;
+  --hk-text: #e8e8e8;
+  --hk-muted: #a8a8b3;
+  --hk-line: #38383d;
+  --hk-on-accent: #201426;
+  --hk-gold: #e6b95e;
+}
+/* Override al-folio's colour tokens, including navbar and link states.
+   Values remain live when the theme toggle changes data-theme. */
+html:root, html[data-theme="dark"] {
+  --global-bg-color: var(--hk-bg) !important;
+  --global-text-color: var(--hk-text) !important;
+  --global-text-color-light: var(--hk-muted) !important;
+  --global-theme-color: var(--hk-accent) !important;
+  --global-hover-color: var(--hk-hover) !important;
+  --global-hover-text-color: var(--hk-on-accent) !important;
+  --global-divider-color: var(--hk-line) !important;
+}
 
 /* Show the hand cursor throughout cards that have a DOI link. */
 #publication-page .publications ol.bibliography > li.clickable-paper,
@@ -26,7 +61,7 @@ nav_order: 2
 }
 
 .publications ol.bibliography > li:hover .title {
-  color: var(--global-theme-color);
+  color: var(--hk-accent);
   transition: color 0.25s ease;
 }
 
@@ -48,15 +83,15 @@ nav_order: 2
 @media (hover: hover) {
   .publications ol.bibliography > li:hover {
     transform: translateY(-4px);
-    border-color: var(--global-theme-color);
+    border-color: var(--hk-accent);
     box-shadow: 0 8px 24px color-mix(
       in srgb,
-      var(--global-theme-color) 12%,
+      var(--hk-accent) 12%,
       transparent
     );
     background: color-mix(
       in srgb,
-      var(--global-theme-color) 2%,
+      var(--hk-accent) 2%,
       var(--global-bg-color)
     );
   }
@@ -160,16 +195,13 @@ nav_order: 2
 
 /* All changes are scoped to this page. */
 #publication-page {
-  --pub-accent: var(--global-theme-color, #b509ac);
-  --pub-muted: #72777c;
+  --pub-accent: var(--hk-accent);
+  --pub-muted: var(--hk-muted);
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
   margin-top: 1.5rem;
-}
-html[data-theme="dark"] #publication-page {
-  --pub-muted: #abb2ba;
 }
 #publication-page .pub-sidebar {
   position: sticky;
@@ -255,12 +287,11 @@ html[data-theme="dark"] #publication-page {
   display: flex;
   align-items: center;
   gap: .4rem;
-  color: #a87516 !important;
+  color: var(--hk-gold) !important;
   font-weight: 600;
   font-size: .9rem;
   margin: .35rem 0 .5rem;
 }
-html[data-theme="dark"] #publication-page .featured-article-label { color: #e6b95e !important; }
 #publication-page .featured-article-label svg { flex-shrink: 0; }
 @media (max-width: 767.98px) {
   #publication-page { display: block; margin-top: 1rem; }
@@ -272,6 +303,36 @@ html[data-theme="dark"] #publication-page .featured-article-label { color: #e6b9
   #publication-page .pub-sidebar a:focus-visible,
   #publication-page .pub-sidebar a.is-active { border-bottom-color: var(--pub-accent); }
   #publication-page .publication-section { font-size: 1.45rem; }
+}
+
+/* Venue badges and publication controls follow the current mode. */
+#publication-page .publications .abbr abbr {
+  background-color: var(--hk-accent) !important;
+  color: var(--hk-on-accent) !important;
+}
+#publication-page .publications .abbr abbr a {
+  color: var(--hk-on-accent) !important;
+  background-color: transparent !important;
+}
+#publication-page .publications .links a.btn:not(.award) {
+  color: var(--hk-accent) !important;
+  border-color: var(--hk-accent) !important;
+  background-color: transparent;
+}
+#publication-page .publications .links a.btn:not(.award):is(:hover, :focus-visible, .active) {
+  color: var(--hk-on-accent) !important;
+  background-color: var(--hk-accent) !important;
+  border-color: var(--hk-accent) !important;
+}
+#publication-page .publications .title a:is(:hover, :focus-visible) {
+  color: var(--hk-hover);
+}
+#publication-page .featured-article-label,
+#publication-page .featured-article-label span {
+  color: var(--hk-gold) !important;
+}
+#publication-page .publications li.clickable-paper:hover .title a {
+  color: var(--hk-hover);
 }
 </style>
 
