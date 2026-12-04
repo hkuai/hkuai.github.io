@@ -101,6 +101,12 @@ html[data-theme="dark"] .hkuai-cv {
 .hkuai-cv .cv-entry .cv-grade { display: flex; gap: .5rem; align-items: baseline; color: var(--cv-muted); }
 .hkuai-cv .cv-grade strong { color: var(--cv-text); font-weight: 600; }
 .hkuai-cv .cv-entry .cv-honour { color: var(--cv-gold); font-weight: 600; }
+.hkuai-cv .cv-skill-group { margin: 0 0 1.15rem; }
+.hkuai-cv .cv-skill-group:last-child { margin-bottom: 0; }
+.hkuai-cv .cv-skill-group h3 {
+  color: var(--cv-text); font-size: .98rem; font-weight: 600;
+  line-height: 1.4; margin: 0 0 .55rem;
+}
 .hkuai-cv .cv-skills { display: flex; flex-wrap: wrap; gap: .5rem; }
 .hkuai-cv .cv-skills span {
   padding: .35rem .7rem; border-radius: 6px;
@@ -143,7 +149,7 @@ html[data-theme="dark"] .hkuai-cv {
     <nav class="cv-nav" aria-label="CV sections">
       <div class="cv-nav-label">Contents</div>
       <a href="#education">Education</a>
-      <a href="#research-experience">Research Experience</a>
+      {% comment %}<a href="#research-experience">Research Experience</a>{% endcomment %}
       <a href="#honours">Honours &amp; Recognition</a>
       <a href="#memberships">Professional Memberships</a>
       <a href="#skills">Technical Skills</a>
@@ -190,8 +196,8 @@ html[data-theme="dark"] .hkuai-cv {
             <span class="cv-date">2020 – 2022</span>
           </div>
         </div>
-      <!-- 
       </section>
+      {% comment %}
       <section id="research-experience" class="cv-section">
         <h2>Research Experience</h2>
         <div class="cv-entry">
@@ -206,7 +212,7 @@ html[data-theme="dark"] .hkuai-cv {
         </div>
         <p><a href="{{ '/publications/' | relative_url }}">View publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
       </section>
-      -->
+      {% endcomment %}
       <section id="honours" class="cv-section">
         <h2>Honours &amp; Recognition</h2>
         <div class="cv-entry">
@@ -224,7 +230,24 @@ html[data-theme="dark"] .hkuai-cv {
       </section>
       <section id="skills" class="cv-section">
         <h2>Technical Skills</h2>
-        <div class="cv-skills"><span>Python</span><span>Matlab</span><span>MT-InSAR</span><span>SARPROZ</span><span>DIANA FEA</span><span>ANSYS</span><span>Numerical modelling</span><span>Machine learning</span></div>
+        <div class="cv-skill-group">
+          <h3>Programming &amp; Data Analysis</h3>
+          <div class="cv-skills">
+            <span>Python</span><span>MATLAB</span><span>Machine Learning</span><span>Spatial Data Analysis</span>
+          </div>
+        </div>
+        <div class="cv-skill-group">
+          <h3>Remote Sensing &amp; GIS</h3>
+          <div class="cv-skills">
+            <span>MT-InSAR</span><span>SARPROZ</span><span>QGIS</span>
+          </div>
+        </div>
+        <div class="cv-skill-group">
+          <h3>Structural Analysis &amp; Modelling</h3>
+          <div class="cv-skills">
+            <span>Finite Element Analysis (FEA)</span><span>DIANA FEA</span><span>ANSYS</span><span>Numerical Modelling</span>
+          </div>
+        </div>
       </section>
       <!-- Add verified teaching, supervision, presentations and academic services as appropriate. -->
     </div>
