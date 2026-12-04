@@ -1,281 +1,293 @@
 ---
-layout: page
-permalink: /cv/
-title: CV
-nav: true
-nav_order: 3
-description:
-# Uncomment after uploading your actual CV PDF to assets/pdf/CV.pdf:
-# cv_pdf: /assets/pdf/CV.pdf
+layout: default
+title: about
+permalink: /
+description: Structural health monitoring and satellite-based remote sensing for civil infrastructure.
 ---
 
 <style>
-.hkuai-cv {
-  --cv-accent: var(--global-theme-color, #b509ac);
-  --cv-bg: var(--global-bg-color, #fff);
-  --cv-text: var(--global-text-color, #222);
-  --cv-line: var(--global-divider-color, #e5e5e5);
-  --cv-muted: #666b73;
-  --cv-soft: color-mix(in srgb, var(--cv-accent) 9%, var(--cv-bg));
-  --cv-gold: #9c6915;
-  color: var(--cv-text);
+/* Shared HK palette: light blue / dark purple.
+   Keep this block identical on About, Publications and CV. */
+html:root {
+  --hk-bg: #ffffff;
+  --hk-accent: #176b91;
+  --hk-hover: #104e70;
+  --hk-soft: #eaf3f8;
+  --hk-text: #222222;
+  --hk-muted: #64748b;
+  --hk-line: #e2e8f0;
+  --hk-on-accent: #ffffff;
+  --hk-gold: #9c6915;
 }
-html[data-theme="dark"] .hkuai-cv {
-  --cv-muted: #b6b9c1;
-  --cv-gold: #e6b95e;
+html[data-theme="dark"] {
+  --hk-bg: #1c1c1d;
+  --hk-accent: #d28af0;
+  --hk-hover: #e5b6ff;
+  --hk-soft: #382641;
+  --hk-text: #e8e8e8;
+  --hk-muted: #a8a8b3;
+  --hk-line: #38383d;
+  --hk-on-accent: #201426;
+  --hk-gold: #e6b95e;
 }
-.hkuai-cv .cv-grid {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 2rem;
-  align-items: start;
+/* Override al-folio's colour tokens, including navbar and link states.
+   Values remain live when the theme toggle changes data-theme. */
+html:root, html[data-theme="dark"] {
+  --global-bg-color: var(--hk-bg) !important;
+  --global-text-color: var(--hk-text) !important;
+  --global-text-color-light: var(--hk-muted) !important;
+  --global-theme-color: var(--hk-accent) !important;
+  --global-hover-color: var(--hk-hover) !important;
+  --global-hover-text-color: var(--hk-on-accent) !important;
+  --global-divider-color: var(--hk-line) !important;
 }
-.hkuai-cv .cv-main { min-width: 0; }
-.hkuai-cv .cv-nav {
-  position: sticky; top: 95px;
-  display: flex; flex-direction: column; gap: .3rem;
-  font-size: .88rem;
+
+#academic-home {
+  --home-accent: var(--hk-accent);
+  --home-muted: var(--hk-muted);
+  --home-line: var(--hk-line);
+  --home-soft: var(--hk-soft);
+  --home-gold: var(--hk-gold);
+  color: var(--global-text-color, inherit);
+  max-width: 1080px;
+  margin: 0 auto;
 }
-.hkuai-cv .cv-nav-label {
-  font-size: .72rem; letter-spacing: .12em;
-  text-transform: uppercase; color: var(--cv-muted);
-  margin: 0 0 .45rem .7rem;
+#academic-home .home-hero {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:clamp(1.5rem,5vw,3.8rem);align-items:start;padding:1.6rem 0 2.2rem;}
+#academic-home h1 {font-size:clamp(2.4rem,5vw,3.6rem);font-weight:400;line-height:1.1;letter-spacing:-.045em;margin:0 0 .65rem;}
+#academic-home h1 strong {font-weight:700;}
+#academic-home .home-role {color:var(--home-accent);font-size:1.12rem;font-weight:600;margin:0 0 .35rem;}
+#academic-home .home-focus {color:var(--home-muted);font-size:.98rem;margin:0 0 1.4rem;}
+#academic-home .home-intro p {line-height:1.7;margin-bottom:.8rem;}
+#academic-home .home-actions {display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.15rem;}
+#academic-home .home-actions a {font-size:.88rem;font-weight:600;border:1px solid var(--home-accent);border-radius:5px;padding:.45rem .8rem;color:var(--home-accent);text-decoration:none;}
+#academic-home .home-actions a:first-child {background:var(--home-accent);color:var(--hk-on-accent);}
+#academic-home .home-actions a:hover {opacity:.78;}
+#academic-home .home-profile {text-align:center;min-width:0;}
+#academic-home .home-profile img {display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 4px 15px rgba(0,0,0,.10);}
+#academic-home .home-location {font-size:.84rem;color:var(--home-muted);margin:.8rem 0 .6rem;}
+#academic-home .home-socials {display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem .6rem;}
+#academic-home .home-socials a {display:inline-flex;align-items:center;gap:.3rem;color:var(--home-accent);font-size:.8rem;text-decoration:none;white-space:nowrap;}
+#academic-home .home-socials a:hover {text-decoration:underline;}
+#academic-home .home-socials i {font-size:1rem;}
+#academic-home .home-section {border:0;border-top:1px solid var(--home-line);padding:1.65rem 0 0;margin:0 0 2rem;}
+#academic-home .home-section h2 {font-size:1.55rem;font-weight:600;letter-spacing:-.025em;line-height:1.3;margin:0 0 1rem;padding:0;border:0;}
+#academic-home .home-tags {display:flex;flex-wrap:wrap;gap:.55rem;}
+#academic-home .home-tags span {background:var(--home-soft);border-radius:5px;padding:.42rem .68rem;color:var(--home-accent);font-size:.85rem;line-height:1.4;}
+#academic-home .home-section-head {display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
+#academic-home .home-section-head h2 {margin:0;}
+#academic-home .home-view-all {color:var(--home-accent);font-size:.86rem;font-weight:600;text-decoration:none;}
+#academic-home .home-view-all:hover {text-decoration:underline;}
+#academic-home .publications {margin-top:0!important;}
+#academic-home .publications h2.bibliography,#academic-home .publications h2.year,#academic-home .publications h3.bibliography {display:none!important;}
+#academic-home .publications ol.bibliography {border:0!important;margin:0!important;padding-top:0!important;}
+#academic-home .publications ol.bibliography > li {margin:0 0 1.25rem!important;padding:0 0 1.25rem;border-bottom:1px solid var(--home-line);}
+#academic-home .publications ol.bibliography:last-child > li:last-child {border-bottom:0;}
+#academic-home .publications .title {font-weight:500;line-height:1.45;}
+#academic-home .publications .author em {font-weight:700!important;font-style:normal!important;text-decoration:none!important;border-bottom:none!important;}
+#academic-home .publications .title a {color:var(--global-text-color,inherit);text-decoration:none;}
+#academic-home .publications .title a:hover,#academic-home .publications .title a:focus-visible {color:var(--home-accent);text-decoration:underline;}
+#academic-home .featured-article-label {display:flex;align-items:center;gap:.4rem;color:var(--home-gold)!important;font-size:.9rem;font-weight:600;margin:.35rem 0 .5rem;}
+#academic-home .featured-article-label svg {flex-shrink:0;}
+@media(max-width:575.98px) {
+  #academic-home .home-hero {grid-template-columns:1fr;gap:1.5rem;padding-top:.7rem;}
+  #academic-home .home-profile {grid-row:1;max-width:170px;margin:0 auto;}
+  #academic-home .home-intro {grid-row:2;}
+  #academic-home .home-section {padding-top:1.25rem;}
 }
-.hkuai-cv .cv-nav a {
-  color: var(--cv-muted); padding: .5rem .7rem;
-  border-left: 3px solid transparent; text-decoration: none;
-  line-height: 1.4;
+
+/* Larger previews for Selected Publications only. */
+#academic-home .publications ol.bibliography > li > .row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  gap: 24px;
+  margin-left: 0;
+  margin-right: 0;
 }
-.hkuai-cv .cv-nav a:hover,
-.hkuai-cv .cv-nav a:focus-visible,
-.hkuai-cv .cv-nav a.active {
-  color: var(--cv-accent); border-left-color: var(--cv-accent);
+#academic-home .publications ol.bibliography > li > .row > .abbr {
+  flex: 0 0 clamp(140px, 24%, 240px);
+  width: clamp(200px, 33%, 300px);
+  max-width: 240px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
 }
-.hkuai-cv .cv-nav a.active { font-weight: 600; }
-.hkuai-cv .cv-section { margin: 0 0 2.4rem; scroll-margin-top: 100px; }
-.hkuai-cv .cv-section h2 {
-  font-size: 1.55rem; font-weight: 600; letter-spacing: -.025em;
-  margin: 0 0 1rem; border: 0; padding: 0;
+#academic-home .publications ol.bibliography > li > .row > .abbr + div {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding: 0;
 }
-.hkuai-cv .cv-entry {
-  background: var(--cv-bg);
-  border: 1px solid var(--cv-line);
-  border-radius: 12px;
-  padding: 1.15rem 1.3rem;
-  margin: 0 0 .85rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,.04);
-  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+#academic-home .publications .abbr abbr {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  line-height: 1.3;
+  text-align: center;
 }
-@media (hover: hover) and (pointer: fine) {
-  .hkuai-cv .cv-entry:hover {
-    transform: translateY(-3px);
-    border-color: var(--cv-accent);
-    background: color-mix(in srgb, var(--cv-accent) 2%, var(--cv-bg));
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--cv-accent) 11%, transparent);
-  }
+#academic-home .publications .abbr picture {
+  display: block;
+  width: 100%;
 }
-.hkuai-cv .cv-entry-header {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  gap: .75rem 1rem; margin-bottom: .35rem;
-}
-.hkuai-cv .cv-entry-header > div { min-width: 0; flex: 1; }
-.hkuai-cv .cv-entry h3 {
-  color: var(--cv-text); font-size: 1.07rem; font-weight: 650;
-  margin: 0 0 .25rem; line-height: 1.4;
-}
-.hkuai-cv .cv-entry p {
-  margin: 0 0 .35rem; font-size: .94rem; line-height: 1.6;
-}
-.hkuai-cv .cv-entry p:last-child { margin-bottom: 0; }
-.hkuai-cv .cv-entry .cv-degree {
-  color: var(--cv-accent); font-weight: 500; font-size: .93rem; margin: 0;
-}
-.hkuai-cv .cv-date {
-  flex: none; display: inline-block; white-space: nowrap;
-  background: var(--cv-soft); color: var(--cv-accent);
-  padding: .28rem .65rem; border-radius: 6px;
-  font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums;
-  line-height: 1.5;
-}
-.hkuai-cv .cv-entry .cv-meta { color: var(--cv-muted); }
-.hkuai-cv .cv-entry .cv-grade { display: flex; gap: .5rem; align-items: baseline; color: var(--cv-muted); }
-.hkuai-cv .cv-grade strong { color: var(--cv-text); font-weight: 600; }
-.hkuai-cv .cv-entry .cv-honour { color: var(--cv-gold); font-weight: 600; }
-.hkuai-cv .cv-skill-group { margin: 0 0 1.15rem; }
-.hkuai-cv .cv-skill-group:last-child { margin-bottom: 0; }
-.hkuai-cv .cv-skill-group h3 {
-  color: var(--cv-text); font-size: .98rem; font-weight: 600;
-  line-height: 1.4; margin: 0 0 .55rem;
-}
-.hkuai-cv .cv-skills { display: flex; flex-wrap: wrap; gap: .5rem; }
-.hkuai-cv .cv-skills span {
-  padding: .35rem .7rem; border-radius: 6px;
-  font-size: .86rem; color: var(--cv-accent); background: var(--cv-soft);
-}
-.hkuai-cv .cv-download { display: flex; justify-content: flex-end; margin-bottom: 1.4rem; }
-.hkuai-cv .cv-download a {
-  padding: .45rem .85rem; border: 1px solid var(--cv-accent); border-radius: 6px;
-  text-decoration: none; color: var(--cv-accent); font-size: .9rem;
-}
-.hkuai-cv .cv-download a:hover { background: var(--cv-soft); }
-@media (max-width: 767.98px) {
-  .hkuai-cv .cv-grid { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
-  .hkuai-cv .cv-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: .25rem .4rem; }
-  .hkuai-cv .cv-nav-label { width: 100%; margin-left: 0; }
-  .hkuai-cv .cv-nav a { border-left: 0; border-bottom: 2px solid transparent; padding: .4rem .5rem; }
-  .hkuai-cv .cv-nav a:hover, .hkuai-cv .cv-nav a:focus-visible, .hkuai-cv .cv-nav a.active { border-bottom-color: var(--cv-accent); }
-  .hkuai-cv .cv-section { scroll-margin-top: 85px; }
+#academic-home .publications img.preview,
+#academic-home .publications .preview img,
+#academic-home .publications .abbr img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain;
+  border-radius: 6px;
+  margin: 8px 0 0;
 }
 @media (max-width: 575.98px) {
-  .hkuai-cv .cv-entry { padding: .95rem 1rem; }
-  .hkuai-cv .cv-entry-header { flex-direction: column; gap: .45rem; }
-  .hkuai-cv .cv-entry .cv-grade { flex-wrap: wrap; }
+  #academic-home .publications ol.bibliography > li > .row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  #academic-home .publications ol.bibliography > li > .row > .abbr {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 240px;
+  }
+  #academic-home .publications ol.bibliography > li > .row > .abbr + div {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
 }
-@media (prefers-reduced-motion: reduce) {
-  .hkuai-cv .cv-entry { transition: none; transform: none !important; }
+
+/* Venue badges and publication controls follow the current mode. */
+#academic-home .publications .abbr abbr {
+  background-color: var(--hk-accent) !important;
+  color: var(--hk-on-accent) !important;
 }
-@media print {
-  .hkuai-cv .cv-nav, .hkuai-cv .cv-download { display: none; }
-  .hkuai-cv .cv-grid { display: block; }
-  .hkuai-cv .cv-entry { break-inside: avoid; box-shadow: none; transform: none !important; }
+#academic-home .publications .abbr abbr a {
+  color: var(--hk-on-accent) !important;
+  background-color: transparent !important;
+}
+#academic-home .publications .links a.btn:not(.award) {
+  color: var(--hk-accent) !important;
+  border-color: var(--hk-accent) !important;
+  background-color: transparent;
+}
+#academic-home .publications .links a.btn:not(.award):is(:hover, :focus-visible, .active) {
+  color: var(--hk-on-accent) !important;
+  background-color: var(--hk-accent) !important;
+  border-color: var(--hk-accent) !important;
+}
+#academic-home .publications .title a:is(:hover, :focus-visible) {
+  color: var(--hk-hover);
+}
+#academic-home .featured-article-label,
+#academic-home .featured-article-label span {
+  color: var(--hk-gold) !important;
+}
+#academic-home .home-actions a:hover,
+#academic-home .home-actions a:focus-visible {
+  opacity: 1;
+  border-color: var(--hk-hover);
+  color: var(--hk-hover);
+}
+#academic-home .home-actions a:first-child:is(:hover, :focus-visible) {
+  background: var(--hk-hover);
+  color: var(--hk-on-accent);
+}
+#academic-home .home-socials a:is(:hover, :focus-visible),
+#academic-home .home-view-all:is(:hover, :focus-visible) {
+  color: var(--hk-hover);
 }
 </style>
 
-<div class="hkuai-cv" markdown="0">
-  {% if page.cv_pdf %}
-  <div class="cv-download"><a href="{{ page.cv_pdf | relative_url }}" target="_blank" rel="noopener"><i class="fa-solid fa-download" aria-hidden="true"></i> Download CV (PDF)</a></div>
-  {% endif %}
-  <div class="cv-grid">
-    <nav class="cv-nav" aria-label="CV sections">
-      <div class="cv-nav-label">Contents</div>
-      <a href="#education">Education</a>
-      {% comment %}<a href="#research-experience">Research Experience</a>{% endcomment %}
-      <a href="#honours">Honours &amp; Recognition</a>
-      <a href="#memberships">Professional Memberships</a>
-      <a href="#skills">Technical Skills</a>
-    </nav>
-    <div class="cv-main">
-      <section id="education" class="cv-section">
-        <h2>Education</h2>
-        <div class="cv-entry">
-          <div class="cv-entry-header">
-            <div>
-              <h3>Delft University of Technology</h3>
-              <p class="cv-degree">PhD Candidate</p>
-            </div>
-            <span class="cv-date">2023 – Present</span>
-          </div>
-          <p class="cv-meta">Structural health monitoring, satellite remote sensing and structural modelling</p>
-        </div>
-        <div class="cv-entry">
-          <div class="cv-entry-header">
-            <div>
-              <h3>Politecnico di Milano</h3>
-              <p class="cv-degree">Master's degree</p>
-            </div>
-            <span class="cv-date">2019 – 2022</span>
-          </div>
-          <p class="cv-grade"><span>Final grade:</span> <strong>110/110 cum laude</strong></p>
-        </div>
-        <div class="cv-entry">
-          <div class="cv-entry-header">
-            <div>
-              <h3>Politecnico di Torino</h3>
-              <p class="cv-degree">Master's degree</p>
-            </div>
-            <span class="cv-date">2019 – 2022</span>
-          </div>
-          <p class="cv-grade"><span>Final grade:</span> <strong>110/110 cum laude</strong></p>
-        </div>
-        <div class="cv-entry">
-          <div class="cv-entry-header">
-            <div>
-              <h3>Alta Scuola Politecnica</h3>
-              <p class="cv-degree">Honours Programme</p>
-            </div>
-            <span class="cv-date">2020 – 2022</span>
-          </div>
-        </div>
-      </section>
-      {% comment %}
-      <section id="research-experience" class="cv-section">
-        <h2>Research Experience</h2>
-        <div class="cv-entry">
-          <h3>Satellite-Based Structural Health Monitoring</h3>
-          <p class="cv-meta">Delft University of Technology</p>
-          <p>Integration of multi-temporal interferometric synthetic aperture radar (MT-InSAR), structural modelling and probabilistic methods for civil infrastructure monitoring.</p>
-          <p>Research includes deformation anomaly warning, mechanism-specific persistent scatterer selection and satellite-based bridge monitoring.</p>
-        </div>
-        <div class="cv-entry">
-          <h3>SafeBridge</h3>
-          <p>Development of open-source tools for translating InSAR displacement time series into actionable damage indicators for infrastructure monitoring.</p>
-        </div>
-        <p><a href="{{ '/publications/' | relative_url }}">View publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
-      </section>
-      {% endcomment %}
-      <section id="honours" class="cv-section">
-        <h2>Honours &amp; Recognition</h2>
-        <div class="cv-entry">
-          <h3 class="cv-honour"><i class="fa-solid fa-award" aria-hidden="true"></i> Featured Article</h3>
-          <p class="cv-meta">Engineering Structures, 2026</p>
-          <p><a href="https://doi.org/10.1016/j.engstruct.2026.122103" target="_blank" rel="noopener">Identification of Mechanism-Specific Persistent Scatterers for Enhancing MT-InSAR in Structural Health Monitoring Applications</a></p>
-        </div>
-      </section>
-      <section id="memberships" class="cv-section">
-        <h2>Professional Memberships</h2>
-        <div class="cv-entry">
-          <h3>International Association for Life-Cycle Civil Engineering (IALCCE)</h3>
-          <p class="cv-degree">Member</p>
-        </div>
-      </section>
-      <section id="skills" class="cv-section">
-        <h2>Technical Skills</h2>
-        <div class="cv-skill-group">
-          <h3>Programming &amp; Data Analysis</h3>
-          <div class="cv-skills">
-            <span>Python</span><span>MATLAB</span><span>Machine Learning</span><span>Spatial Data Analysis</span>
-          </div>
-        </div>
-        <div class="cv-skill-group">
-          <h3>Remote Sensing &amp; GIS</h3>
-          <div class="cv-skills">
-            <span>MT-InSAR</span><span>SARPROZ</span><span>QGIS</span>
-          </div>
-        </div>
-        <div class="cv-skill-group">
-          <h3>Structural Analysis &amp; Modelling</h3>
-          <div class="cv-skills">
-            <span>Finite Element Analysis (FEA)</span><span>DIANA FEA</span><span>ANSYS</span><span>Numerical Modelling</span>
-          </div>
-        </div>
-      </section>
-      <!-- Add verified teaching, supervision, presentations and academic services as appropriate. -->
+<div id="academic-home" markdown="0">
+  <section class="home-hero" aria-label="About me">
+    <div class="home-intro">
+      <h1><strong>Hao</strong> Kuai</h1>
+      <p class="home-role">PhD Candidate · TU Delft</p>
+      <p class="home-focus">Structural Health Monitoring &amp; Remote Sensing</p>
+      <p>I am a PhD candidate at Delft University of Technology (TU Delft), working on satellite-based structural health monitoring of civil infrastructure.</p>
+      <p>My research integrates Multi-Temporal Interferometric Synthetic Aperture Radar (MT-InSAR), structural modelling, and probabilistic methods for large-scale infrastructure monitoring, damage identification, and early warning.</p>
+      <div class="home-actions">
+        <a href="{{ '/publications/' | relative_url }}">Publications</a>
+        <a href="mailto:{{ site.data.socials.email | default: 'h.kuai@tudelft.nl' | escape }}">Contact</a>
+      </div>
     </div>
-  </div>
+    <div class="home-profile">
+      <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Portrait of Hao Kuai" loading="eager" width="240" height="320">
+      <p class="home-location">Delft, The Netherlands</p>
+      {% assign socials = site.data.socials %}
+      <div class="home-socials" aria-label="Academic and social profiles">
+        {% if socials.email and socials.email != '' %}
+          <a href="mailto:{{ socials.email | escape }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+        {% endif %}
+        {% if socials.scholar_userid and socials.scholar_userid != '' and socials.scholar_userid != 'qc6CJjYAAAAJ' %}
+          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid | url_encode }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+        {% endif %}
+        {% if socials.orcid_id and socials.orcid_id != '' %}
+          <a href="https://orcid.org/{{ socials.orcid_id | escape }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
+        {% endif %}
+        {% if socials.research_gate_profile and socials.research_gate_profile != '' %}
+          <a href="https://www.researchgate.net/profile/{{ socials.research_gate_profile | escape }}" target="_blank" rel="noopener noreferrer"><i class="ai ai-researchgate" aria-hidden="true"></i>ResearchGate</a>
+        {% endif %}
+        {% if socials.linkedin_username and socials.linkedin_username != '' %}
+          <a href="https://www.linkedin.com/in/{{ socials.linkedin_username | escape }}/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        {% endif %}
+        {% if socials.github_username and socials.github_username != '' %}
+          <a href="https://github.com/{{ socials.github_username | escape }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  <section class="home-section" aria-labelledby="home-interests">
+    <h2 id="home-interests">Research Interests</h2>
+    <div class="home-tags">
+      <span>Structural Health Monitoring</span>
+      <span>Multi-Temporal InSAR (MT-InSAR)</span>
+      <span>Reliability-Based Early Warning</span>
+      <span>Digital Monitoring of Civil Infrastructure</span>
+    </div>
+  </section>
+  <section class="home-section" aria-labelledby="home-papers">
+    <div class="home-section-head">
+      <h2 id="home-papers">Selected Publications</h2>
+      <a class="home-view-all" href="{{ '/publications/' | relative_url }}">View all publications &rarr;</a>
+    </div>
+    <div class="publications">
+      {% bibliography -q @*[selected=true] --group_by year --group_order descending %}
+    </div>
+  </section>
 </div>
 
 <script>
 (function () {
-  var root = document.querySelector('.hkuai-cv');
-  if (!root) return;
-  var sections = Array.from(root.querySelectorAll('.cv-section'));
-  var links = Array.from(root.querySelectorAll('.cv-nav a'));
-  function update() {
-    var current = sections[0];
-    sections.forEach(function (section) {
-      if (section.getBoundingClientRect().top <= 130) current = section;
+  function initHomePublications() {
+    var home = document.getElementById('academic-home');
+    if (!home) return;
+    home.querySelectorAll('.publications .title').forEach(function (title) {
+      var entry = title.parentElement;
+      var doi = entry.querySelector('.links a[href^="https://doi.org/"], .links a[href^="https://dx.doi.org/"]');
+      if (!doi || title.querySelector('a')) return;
+      var link = document.createElement('a');
+      link.href = doi.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      while (title.firstChild) link.appendChild(title.firstChild);
+      title.appendChild(link);
     });
-    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
-    if (!current) return;
-    links.forEach(function (link) {
-      var active = link.getAttribute('href') === '#' + current.id;
-      link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+    home.querySelectorAll('.publications .links a.award').forEach(function (button) {
+      if (button.textContent.trim().toLowerCase() !== 'featured article') return;
+      var links = button.closest('.links');
+      var label = document.createElement('div');
+      label.className = 'featured-article-label';
+      label.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 12.7 6 22l6-3 6 3-2.2-9.3"/></svg><span>Featured Article</span>';
+      links.parentNode.insertBefore(label, links);
+      button.remove();
     });
   }
-  window.addEventListener('scroll', update, {passive: true});
-  window.addEventListener('resize', update);
-  update();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHomePublications);
+  else initHomePublications();
 })();
 </script>
