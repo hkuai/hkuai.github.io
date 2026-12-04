@@ -46,7 +46,7 @@ I am a PhD candidate at Delft University of Technology (TU Delft), working on st
 
 ### Research Interests
 
-- Satellite-based Structural Health Monitoring
+- Structural Health Monitoring
 - Multi-Temporal InSAR (MT-InSAR)
 - Reliability-based Early Warning
 - Digital Monitoring of Civil Infrastructure
