@@ -8,62 +8,151 @@ nav_order: 2
 ---
 
 <style>
-.publications .publication-section {
-  font-size: 1.65rem;
-  font-weight: 500;
-  margin-top: 2rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--global-divider-color, #ccc);
+/* All changes are scoped to this page. */
+#publication-page {
+  --pub-accent: #176b91;
+  --pub-muted: #72777c;
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1.5rem;
 }
-.publications .author em {
+html[data-theme="dark"] #publication-page {
+  --pub-accent: #8bc6eb;
+  --pub-muted: #abb2ba;
+}
+#publication-page .pub-sidebar {
+  position: sticky;
+  top: 90px;
+  align-self: start;
+  min-width: 0;
+}
+#publication-page .pub-nav-label {
+  color: var(--pub-muted);
+  font-size: .73rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  margin: 0 0 .75rem .75rem;
+}
+#publication-page .pub-sidebar a {
+  display: block;
+  padding: .5rem .75rem;
+  margin: .15rem 0;
+  border-left: 3px solid transparent;
+  color: var(--pub-muted);
+  font-size: .9rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+#publication-page .pub-sidebar a:hover,
+#publication-page .pub-sidebar a:focus-visible,
+#publication-page .pub-sidebar a.is-active {
+  color: var(--pub-accent);
+  border-left-color: var(--pub-accent);
+}
+#publication-page .pub-sidebar a.is-active { font-weight: 600; }
+#publication-page .pub-content { min-width: 0; }
+#publication-page .publications { margin-top: 0 !important; }
+#publication-page .publication-section {
+  scroll-margin-top: 95px;
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  margin: 3rem 0 1rem;
+  padding: 0;
+  border: 0 !important;
+}
+#publication-page .publication-section:first-child { margin-top: 0; }
+/* al-folio/Jekyll Scholar's generated year headings */
+#publication-page .publications h2.bibliography,
+#publication-page .publications h2.year,
+#publication-page .publications h3.bibliography {
+  color: var(--pub-muted) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  margin: 1.25rem 0 .75rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+#publication-page .publications ol.bibliography {
+  border: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+}
+#publication-page .publications ol.bibliography > li { margin-bottom: 1.65rem; }
+#publication-page .publications .title { font-weight: 500; line-height: 1.45; }
+#publication-page .publications .author em {
   font-weight: 700 !important;
   font-style: normal !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
-.publications .title a {
+#publication-page .publications .title a {
   color: var(--global-text-color, inherit);
   text-decoration: none;
 }
-.publications .title a:hover,
-.publications .title a:focus-visible {
-  color: var(--global-theme-color, #235b89);
+#publication-page .publications .title a:hover,
+#publication-page .publications .title a:focus-visible {
+  color: var(--pub-accent);
   text-decoration: underline;
 }
-.publications .featured-article-label {
+#publication-page .featured-article-label {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #a87516;
+  gap: .4rem;
+  color: #a87516 !important;
   font-weight: 600;
-  font-size: 0.9rem;
-  margin: 0.35rem 0 0.5rem;
+  font-size: .9rem;
+  margin: .35rem 0 .5rem;
 }
-html[data-theme="dark"] .publications .featured-article-label {
-  color: #e6b95e;
-}
-.publications .featured-article-label svg {
-  flex-shrink: 0;
+html[data-theme="dark"] #publication-page .featured-article-label { color: #e6b95e !important; }
+#publication-page .featured-article-label svg { flex-shrink: 0; }
+@media (max-width: 767.98px) {
+  #publication-page { display: block; margin-top: 1rem; }
+  #publication-page .pub-sidebar { position: static; margin-bottom: 1.5rem; }
+  #publication-page .pub-nav-label { margin-left: 0; }
+  #publication-page .pub-nav-links { display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+  #publication-page .pub-sidebar a { padding: .4rem .5rem; border-left: 0; border-bottom: 2px solid transparent; }
+  #publication-page .pub-sidebar a:hover,
+  #publication-page .pub-sidebar a:focus-visible,
+  #publication-page .pub-sidebar a.is-active { border-bottom-color: var(--pub-accent); }
+  #publication-page .publication-section { font-size: 1.45rem; }
 }
 </style>
 
 {% include bib_search.liquid %}
 
-<div class="publications">
+<div id="publication-page" markdown="0">
+  <nav class="pub-sidebar" aria-label="Publication categories">
+    <div class="pub-nav-label">CONTENTS</div>
+    <div class="pub-nav-links">
+      <a href="#journal-articles" class="is-active" aria-current="location">Journal Articles</a>
+      <a href="#conference-papers">Conference Papers</a>
+      <a href="#conference-abstracts">Conference Abstracts</a>
+    </div>
+  </nav>
+  <div class="pub-content">
+    <div class="publications">
 
-<h2 class="publication-section">Journal Articles</h2>
+<h2 id="journal-articles" class="publication-section">Journal Articles</h2>
 
 {% bibliography -q @article %}
 
-<h2 class="publication-section">Conference Papers</h2>
+<h2 id="conference-papers" class="publication-section">Conference Papers</h2>
 
 {% bibliography -q @inproceedings %}
 
-<h2 class="publication-section">Conference Abstracts</h2>
+<h2 id="conference-abstracts" class="publication-section">Conference Abstracts</h2>
 
 {% bibliography -q @techreport %}
 
+    </div>
+  </div>
 </div>
 
 <script>
@@ -79,11 +168,33 @@ html[data-theme="dark"] .publications .featured-article-label {
       button.remove();
     });
   }
+  function setupPublicationNavigation() {
+    var links = Array.from(document.querySelectorAll('#publication-page .pub-sidebar a'));
+    var headings = links.map(function (link) { return document.getElementById(link.hash.slice(1)); });
+    if (!links.length || headings.some(function (heading) { return !heading; })) return;
+    function updateActive() {
+      var active = 0;
+      headings.forEach(function (heading, i) {
+        if (heading.getBoundingClientRect().top <= 115) active = i;
+      });
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = headings.length - 1;
+      links.forEach(function (link, i) {
+        link.classList.toggle('is-active', i === active);
+        if (i === active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    window.addEventListener('hashchange', updateActive);
+    updateActive();
+  }
   function linkPublicationTitles() {
+    setupPublicationNavigation();
     showFeaturedArticles();
     document.querySelectorAll('.publications .title').forEach(function (title) {
       var entry = title.parentElement;
-      var doi = entry.querySelector('.links a[href^="https://doi.org/"]');
+      var doi = entry.querySelector('.links a[href^="https://doi.org/"], .links a[href^="https://dx.doi.org/"]');
       if (!doi || title.querySelector('a')) return;
       var link = document.createElement('a');
       link.href = doi.href;
@@ -100,4 +211,3 @@ html[data-theme="dark"] .publications .featured-article-label {
   }
 })();
 </script>
-
