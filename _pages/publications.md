@@ -370,11 +370,11 @@ html:root, html[data-theme="dark"] {
 (function () {
   function showFeaturedArticles() {
     document.querySelectorAll('.publications .links a.award').forEach(function (button) {
-      if (button.textContent.trim().toLowerCase() !== 'featured article') return;
+      if (button.textContent.trim().toLowerCase() !== 'featured paper award') return;
       var links = button.closest('.links');
       var label = document.createElement('div');
       label.className = 'featured-article-label';
-      label.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 12.7 6 22l6-3 6 3-2.2-9.3"/></svg><span>Featured Article</span>';
+      label.innerHTML = '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.2 12.7 6 22l6-3 6 3-2.2-9.3"/></svg><span>Featured Article Award</span>';
       links.parentNode.insertBefore(label, links);
       button.remove();
     });
