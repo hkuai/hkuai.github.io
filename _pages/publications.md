@@ -370,7 +370,7 @@ html:root, html[data-theme="dark"] {
 (function () {
   function showFeaturedArticles() {
     document.querySelectorAll('.publications .links a.award').forEach(function (button) {
-      if (button.textContent.trim().toLowerCase() !== 'featured paper award') return;
+      if (button.textContent.trim().toLowerCase() !== 'featured article award') return;
       var links = button.closest('.links');
       var label = document.createElement('div');
       label.className = 'featured-article-label';
